@@ -246,6 +246,8 @@ table.gp{width:100%;border-collapse:collapse;font-size:14px}table.gp td{padding:
 @keyframes flgw{from{transform:skewY(-7deg) scaleX(.94)}to{transform:skewY(7deg)}}@media (prefers-reduced-motion:reduce){#flg i{animation:none}}
 #stage.spec #flg{display:none}
 #cwk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}#cwk span{padding:3px 9px;border-radius:999px;background:var(--card,#222);font:600 13px 'Barlow Condensed',sans-serif;opacity:.6}#cwk span.on{opacity:1;outline:2px solid #f26b1d}#cwk span.ok{opacity:.85}
+/* appui long : pas de sélection de texte ni de menu « Copier » / recherche Google (sauf dans les cases où on écrit) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style>
 </head>
 <body>
@@ -942,6 +944,10 @@ function loop2(now){if(homeOn){last=now;requestAnimationFrame(loop);return;}
  if(!driving)garDraw(now);kSpinAll(); sky.position.copy(cam.position);R.render(S,cam);requestAnimationFrame(loop);
 }
 const $=id=>document.getElementById(id),hud=$('hud'),WL=100,RL=22,WB=1.05;
+// appui long sur un bouton ou le jeu : Chrome ne doit ni sélectionner de texte (barre « Copier » + recherche Google) ni ouvrir de menu ; les cases où on écrit restent normales
+const ecrit=t=>!!(t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName));
+for(const ev of['contextmenu','selectstart'])addEventListener(ev,e=>{if(!ecrit(e.target)&&e.preventDefault)e.preventDefault();},{capture:true});
+addEventListener('pointerdown',e=>{if(ecrit(e.target))return;try{const g=getSelection&&getSelection();if(g&&g.rangeCount)g.removeAllRanges();}catch(_){}},{capture:true,passive:true});
 const fmt=ms=>{const m=Math.floor(ms/60000),s=(ms%60000)/1000;return m+':'+(s<10?'0':'')+s.toFixed(3);};
 // kart posé à l'arrêt dans la zone jaune, chrono relancé au prochain passage de la ligne
 function placeBox(){th=camTh=pitTh;pos.copy(pitBox);v=0;let bj=0,bq=1e9;for(let j=0;j<400;j++){const dx2=sp[j].x-pos.x,dz2=sp[j].z-pos.z,q=dx2*dx2+dz2*dz2;if(q<bq){bq=q;bj=j;}}idx=bj;if(bj<=8){acc=bj;}else{acc=bj-400;outL=true;}}
