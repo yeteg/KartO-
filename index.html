@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d6372b">
@@ -15,7 +15,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171f24;--ink:#e8eef1;--mut:#9aa8b1;--card:#223039;--line:#33444f;--s1:#1f3340;--s2:#2d4756}}
 :root[data-theme="dark"]{--bg:#171f24;--ink:#e8eef1;--mut:#9aa8b1;--card:#223039;--line:#33444f;--s1:#1f3340;--s2:#2d4756}
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0}html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.45}
 main{max-width:720px;margin:0 auto;padding:16px 16px 32px}
 h1{font:700 30px/1.05 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 2px;letter-spacing:.01em}
@@ -25,7 +25,7 @@ h1{font:700 30px/1.05 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 2px;l
 #tag{position:absolute;left:12px;bottom:10px;max-width:calc(100% - 24px);font:600 15px "Barlow Condensed",sans-serif;background:var(--card);color:var(--ink);padding:3px 10px;border-radius:999px;pointer-events:none}
 #chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:thin}
 #sbx{-webkit-user-select:none;user-select:none;position:fixed;inset:0;z-index:60;background:#1b2630;display:flex;flex-direction:column;color:#fff;font-family:"Barlow",sans-serif}#sbx[hidden]{display:none}
-.sbh{display:flex;gap:6px;padding:6px 6px 4px;align-items:center}.sbh input{flex:1;min-width:0;font:600 15px "Barlow",sans-serif;padding:8px 10px;border-radius:9px;border:1px solid #3a4652;background:#0f171d;color:#fff}
+.sbh{display:flex;gap:6px;padding:6px 6px 4px;align-items:center}.sbh input{flex:1;min-width:0;font:600 16px "Barlow",sans-serif;padding:8px 10px;border-radius:9px;border:1px solid #3a4652;background:#0f171d;color:#fff}
 .sbt{display:flex;gap:5px;padding:0 6px 6px;overflow-x:auto;white-space:nowrap;align-items:center;-webkit-overflow-scrolling:touch}
 .sbh button,.sbt button,.sbt select{flex:none;font:600 14px "Barlow",sans-serif;padding:8px 10px;border-radius:9px;border:1px solid #3a4652;background:#26323d;color:#fff}
 .sbh .sbok{background:#2fb84a;border-color:#2fb84a}#sbc{flex:1;min-height:0;width:100%;display:block;touch-action:none}
@@ -210,9 +210,15 @@ table.gp{width:100%;border-collapse:collapse;font-size:14px}table.gp td{padding:
 #rpmb{height:5px;margin:2px 0}#rpmt{display:none}
 #tires{grid-template-columns:repeat(4,1fr);gap:2px;margin-top:2px}#tires b{font-size:10px;padding:1px 3px;white-space:nowrap}
 @media (orientation:portrait){#dash{bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
+.mpS{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mpS .cd{font:700 40px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--ink)}
+.mpL{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}.mpP{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}.mpP b{display:block;font:700 19px 'Barlow Condensed',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpP small{color:var(--mut)}.mpP.ok{border-color:#2e9b4f}.mpP.ok small{color:#2e9b4f;font-weight:600}.mpP.me{box-shadow:0 0 0 2px #ffc400 inset}
+.mpS .go.rdy{background:#2e9b4f!important;color:#fff}.mpS .opt small{display:block;margin-top:6px}
+#mpT{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;background:rgba(20,24,28,.92);color:#fff;font:600 17px 'Barlow',sans-serif;padding:9px 16px;border-radius:999px;pointer-events:none;max-width:90%;text-align:center}#mpT[hidden]{display:none}
+#cd.mpcd{font-size:120px;color:#ffd23f}
 .inp{font:500 16px 'Barlow',sans-serif;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:150px}
 /* HUD façon GT : temps, delta, meilleur et secteurs en haut à gauche ; compteur et pneus sur le volant ; secteur en gros ; mini-carte ; classement en direct */
 #times .cach{display:none}
+#pnl{font:700 15px/1.15 'Barlow Condensed',sans-serif;color:#ffd23f;text-shadow:0 1px 2px #000}#pnl:empty{display:none}
 #dlt{display:flex;align-items:baseline;gap:5px;font:700 20px/1.05 'Barlow Condensed',sans-serif}#dlt small{font-size:12px;opacity:.7}#dlt b.dp{color:#ff6b5e}#dlt b.dm{color:#5fe08a}#dlt b.d0{color:#ddd}
 #bst{font-size:14px}#stage.crs #rpos{display:none}
 #secBig{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top,0px));transform:translateX(-50%);font:700 30px/1 'Barlow Condensed',sans-serif;color:#fff;padding:5px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .25s;background:#e08a1e;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
@@ -256,7 +262,9 @@ table.gp{width:100%;border-collapse:collapse;font-size:14px}table.gp td{padding:
 #rpS{flex:1;min-width:80px;accent-color:#f26b1d}#rpT{min-width:92px;text-align:center;font-size:14px}
 #rp .lg{font-size:12px;opacity:.85}#rp .lg i{display:inline-block;width:10px;height:4px;border-radius:2px;margin:0 3px 2px 6px;vertical-align:middle}
 @media (orientation:portrait){#rpI{max-width:none;right:calc(8px + env(safe-area-inset-right,0px))}#rpM{top:auto;bottom:calc(112px + env(safe-area-inset-bottom,0px))}#rpD{bottom:calc(112px + env(safe-area-inset-bottom,0px))}#rp .rpb{flex-wrap:wrap}#rpS{flex-basis:100%;order:-1}}
+#pz .pzp{touch-action:pan-y;overscroll-behavior:contain}#pz button{touch-action:pan-y}   /* menu pause : on peut le faire défiler même en glissant sur un bouton */
 #pz .pzs{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pz #lay{grid-column:1/-1}#pz .pzs button{font-size:14px;padding:8px 6px;background:#2a2d33}#pz #quit{background:#2a2d33}#pz #pzh{background:#2a2d33}
+@media (orientation:landscape) and (max-height:520px){#pz .pzp{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 14px;width:min(460px,92%)}#pz .pzp>h3,#pz .pzp>p,#pz #pzr,#pz #pzRp,#pz .pzs{grid-column:1/-1}#pz h3{font-size:22px}#pz button{padding:7px 10px}#pz .pzg{font-size:18px}#pz .pzs{grid-template-columns:1fr 1fr 1fr}#pz #lay{grid-column:auto/span 2}}   /* paysage : tout tient sans défiler, Quitter et Accueil côte à côte */
 #stage.spec #pz #sn,#stage.spec #pz #cm{display:none}
 #flg{position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;align-items:center;gap:9px;background:rgba(10,12,16,.72);border-radius:10px;padding:5px 12px 5px 7px;font:600 14px/1.15 'Barlow Condensed',sans-serif;pointer-events:none;max-width:82%;text-shadow:none}
 #flg.on{display:flex}#flg i{width:36px;height:25px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.55);transform-origin:left center;animation:flgw .9s ease-in-out infinite alternate}
@@ -293,8 +301,8 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}i
 <main>
 <span id="crM" class="crb crm" aria-label="Tes crédits"></span><button id="homeBtn" type="button" onclick="showHome()">← Accueil</button><h1>KartO+</h1>
 <p class="sub">Circuits français en 3D. Glisse pour tourner autour de la piste.</p>
-<div id="stage"><canvas id="c" aria-label="Vue 3D du circuit"></canvas><div id="tag"></div>
-<div id='hud' hidden><div id='vig'></div><canvas id='fx'></canvas><div id='msg'></div><div id='cd'></div><div id='feux' hidden><i></i><i></i><i></i><i></i><i></i></div><button id='lb' type='button' aria-label='Regarder derrière'>👀 Derrière</button><button id='la' type='button' aria-label='Regarder autour : glisse à gauche ou à droite'>👁 ◀ Regarder ▶</button><div class='top'><div id='times'><div id='lap'>0:00.000</div><div id='dlt'><b id='dltv'>±0.00</b><small>Δ</small></div><div id='bst'>Meilleur <b id='best'>-</b></div><div id='secs'><i>S1</i><i>S2</i><i>S3</i></div><div id='rpos'></div><div class='cach'>Tour <b id='nlap'>1</b>, dernier <b id='last'>-</b> <b id='spd'>0</b> km/h <b id='ang'>0</b>° <span id='tirerow'><b id='tire'>100</b></span></div><div id='specL'></div></div><div class='btns'><button id='stand' type='button'>🅿 Stands</button><button id='pzb' type='button' aria-label='Pause'>⏸ Pause</button></div></div><div class='bot'><div class='lft'><div id='wheel'><div id='wimg'></div><div id='dash'><div id='spdn'><b id='spd2'>0</b><small>km/h</small></div><div id='rpmb'><i id='rpmf'></i></div><div id='rpmt'>0 tr/min</div><div id='tires'><b id='t0'>100</b><b id='t1'>100</b><b id='t2'>100</b><b id='t3'>100</b></div></div></div><div id='lrb'><button id='bl' type='button'>◀</button><button id='br' type='button'>▶</button></div><div id='gyb'><button id='gcal' type='button'>Calibrer</button><button id='ginv' type='button'>Inverser</button><span id='gya'>0°</span></div></div><div id='pedals'><button id='brk' type='button' aria-label='Frein'><span class='pd'><i></i><b>Frein</b></span></button><button id='gas' type='button' aria-label='Accélérateur'><span class='pd'><i></i><b>Gaz</b></span></button></div></div><div id='spec'></div><div id='secBig'></div><div id='flg'></div><canvas id='mmap' width='260' height='260'></canvas><div id='rank'></div><div id='layb' hidden><span id='layn'></span><button id='laym' type='button' aria-label='Plus petit'>− Taille</button><button id='layp' type='button' aria-label='Plus grand'>+ Taille</button><button id='layo1' type='button'>◐ Plus transparent</button><button id='layo2' type='button'>● Moins transparent</button><button id='layd' type='button'>Par défaut</button><button id='layok' type='button'>✓ Terminé</button></div><div id='pz' hidden><div class='pzp'><h3 id='pzt'>Pause</h3><p id='pzi'></p><button id='pzr' type='button' class='pzg'>▶ Reprendre</button><button id='pzRp' type='button' hidden>🎬 Revoir mes tours</button><div class='pzs'><button id='vw' type='button'>Vue : poursuite</button><button id='sn' type='button'>Sensibilité : 130 %</button><button id='cm' type='button'>Commandes : volant</button><button id='snd' type='button'>Son : oui</button><button id='lay' type='button'>✥ Placer les boutons (taille, transparence)</button></div><button id='quit' type='button'>Quitter la séance</button><button id='pzh' type='button'>⌂ Retour à l’accueil</button></div></div><div id='rp' hidden><div class='rpt'><b>🎬 Tes tours</b><div id='rpL'></div><button id='rpX' type='button'>✕ Fermer</button></div><div id='rpI'></div><canvas id='rpM' width='280' height='280' aria-label='Carte : gaz en vert, freinage en rouge'></canvas><div id='rpD'></div><div class='rpb'><button id='rpPl' type='button' aria-label='Lecture ou pause'>❚❚</button><button id='rp0' type='button' aria-label='Revenir au début'>⏮</button><input id='rpS' type='range' min='0' max='1000' value='0' aria-label='Avancer dans le tour'><span id='rpT'></span><button id='rpV' type='button'>×1</button><button id='rpC' type='button'>🎥 Poursuite</button><button id='rpG' type='button'>👻 Meilleur : oui</button></div></div><div id='res' hidden></div></div></div>
+<div id="mpT" hidden></div><div id="stage"><canvas id="c" aria-label="Vue 3D du circuit"></canvas><div id="tag"></div>
+<div id='hud' hidden><div id='vig'></div><canvas id='fx'></canvas><div id='msg'></div><div id='cd'></div><div id='feux' hidden><i></i><i></i><i></i><i></i><i></i></div><button id='lb' type='button' aria-label='Regarder derrière'>👀 Derrière</button><button id='la' type='button' aria-label='Regarder autour : glisse à gauche ou à droite'>👁 ◀ Regarder ▶</button><div class='top'><div id='times'><div id='lap'>0:00.000</div><div id='dlt'><b id='dltv'>±0.00</b><small>Δ</small></div><div id='bst'>Meilleur <b id='best'>-</b></div><div id='secs'><i>S1</i><i>S2</i><i>S3</i></div><div id='pnl'></div><div id='rpos'></div><div class='cach'>Tour <b id='nlap'>1</b>, dernier <b id='last'>-</b> <b id='spd'>0</b> km/h <b id='ang'>0</b>° <span id='tirerow'><b id='tire'>100</b></span></div><div id='specL'></div></div><div class='btns'><button id='stand' type='button'>🅿 Stands</button><button id='pzb' type='button' aria-label='Pause'>⏸ Pause</button></div></div><div class='bot'><div class='lft'><div id='wheel'><div id='wimg'></div><div id='dash'><div id='spdn'><b id='spd2'>0</b><small>km/h</small></div><div id='rpmb'><i id='rpmf'></i></div><div id='rpmt'>0 tr/min</div><div id='tires'><b id='t0'>100</b><b id='t1'>100</b><b id='t2'>100</b><b id='t3'>100</b></div></div></div><div id='lrb'><button id='bl' type='button'>◀</button><button id='br' type='button'>▶</button></div><div id='gyb'><button id='gcal' type='button'>Calibrer</button><button id='ginv' type='button'>Inverser</button><span id='gya'>0°</span></div></div><div id='pedals'><button id='brk' type='button' aria-label='Frein'><span class='pd'><i></i><b>Frein</b></span></button><button id='gas' type='button' aria-label='Accélérateur'><span class='pd'><i></i><b>Gaz</b></span></button></div></div><div id='spec'></div><div id='secBig'></div><div id='flg'></div><canvas id='mmap' width='260' height='260'></canvas><div id='rank'></div><div id='layb' hidden><span id='layn'></span><button id='laym' type='button' aria-label='Plus petit'>− Taille</button><button id='layp' type='button' aria-label='Plus grand'>+ Taille</button><button id='layo1' type='button'>◐ Plus transparent</button><button id='layo2' type='button'>● Moins transparent</button><button id='layd' type='button'>Par défaut</button><button id='layok' type='button'>✓ Terminé</button></div><div id='pz' hidden><div class='pzp'><h3 id='pzt'>Pause</h3><p id='pzi'></p><button id='pzr' type='button' class='pzg'>▶ Reprendre</button><button id='pzRp' type='button' hidden>🎬 Revoir mes tours</button><div class='pzs'><button id='vw' type='button'>Vue : poursuite</button><button id='sn' type='button'>Sensibilité : 130 %</button><button id='cm' type='button'>Commandes : volant</button><button id='snd' type='button'>Son : oui</button><button id='lay' type='button'>✥ Placer les boutons (taille, transparence)</button></div><button id='quit' type='button'>Quitter la séance</button><button id='pzh' type='button'>⌂ Retour à l’accueil</button></div></div><div id='rp' hidden><div class='rpt'><b>🎬 Tes tours</b><div id='rpL'></div><button id='rpX' type='button'>✕ Fermer</button></div><div id='rpI'></div><canvas id='rpM' width='280' height='280' aria-label='Carte : gaz en vert, freinage en rouge'></canvas><div id='rpD'></div><div class='rpb'><button id='rpPl' type='button' aria-label='Lecture ou pause'>❚❚</button><button id='rp0' type='button' aria-label='Revenir au début'>⏮</button><input id='rpS' type='range' min='0' max='1000' value='0' aria-label='Avancer dans le tour'><span id='rpT'></span><button id='rpV' type='button'>×1</button><button id='rpC' type='button'>🎥 Poursuite</button><button id='rpG' type='button'>👻 Meilleur : oui</button></div></div><div id='res' hidden></div></div></div>
 <nav id="chips" aria-label="Choisir un circuit"></nav>
 <section id="info"></section>
 <section id="fiche"></section>
@@ -955,7 +963,7 @@ function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,fal
 new ResizeObserver(size).observe(stage);size();
 let last=performance.now();
 function loop(now){try{loop2(now);}catch(e){$('tag').textContent='Erreur : '+e.message+' | '+String(e.stack).split('\n').slice(0,3).join(' | ');}}
-function loop2(now){if(homeOn){last=now;requestAnimationFrame(loop);return;}
+function loop2(now){mpBeat(now);if(homeOn){last=now;requestAnimationFrame(loop);return;}
  const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
  fpsA=fpsA*.95+dt*.05;if(fpsA>.03&&pr>1){if(++slowN>30){pr=Math.max(1,pr-.25);R.setPixelRatio(pr);size();slowN=0;fpsA=.016;if(pr<=1.5)sun.castShadow=false;}}else slowN=0;
  if(driving){if(!(pauseOn&&!pauseLive))drive(dt);else if(RP)rpTick(dt);}else if(!rm){if(drag===null)az+=dt*.18;tk+=dt*.045;place();}
@@ -967,6 +975,13 @@ const $=id=>document.getElementById(id),hud=$('hud'),WL=100,RL=22,WB=1.05;
 // appui long sur un bouton ou le jeu : Chrome ne doit ni sélectionner de texte (barre « Copier » + recherche Google) ni ouvrir de menu ; les cases où on écrit restent normales
 const ecrit=t=>!!(t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName));
 for(const ev of['contextmenu','selectstart'])addEventListener(ev,e=>{if(!ecrit(e.target)&&e.preventDefault)e.preventDefault();},{capture:true});
+// iPhone (Safari) : ignore « user-scalable=no » ; on bloque le pincement (deux pouces sur les boutons), le double-tap et le défilement en course
+// (le défilement fait apparaître / disparaître la barre de Safari, ce qui change la taille de l'écran : effet zoom / dézoom)
+const zoomStop=e=>{if(e.cancelable&&e.preventDefault)e.preventDefault();};
+const defile=t=>!!(t&&t.closest&&t.closest('.pzp,#res,#rpL,#rpI,#layb'));
+for(const ev of['gesturestart','gesturechange','gestureend'])addEventListener(ev,zoomStop,{passive:false});
+addEventListener('touchmove',e=>{const n=e.touches?e.touches.length:1;if(n>1||(driving&&!defile(e.target)))zoomStop(e);},{passive:false});
+let tapZ=0;addEventListener('touchend',e=>{if(!driving)return;const t=e.target,n=Date.now();if(n-tapZ<320&&!(t&&t.closest&&t.closest('button,input,a,select,label,.pzp,#res,#rp')))zoomStop(e);tapZ=n;},{passive:false});
 addEventListener('pointerdown',e=>{if(ecrit(e.target))return;try{const g=getSelection&&getSelection();if(g&&g.rangeCount)g.removeAllRanges();}catch(_){}},{capture:true,passive:true});
 const fmt=ms=>{const m=Math.floor(ms/60000),s=(ms%60000)/1000;return m+':'+(s<10?'0':'')+s.toFixed(3);};
 // kart posé à l'arrêt dans la zone jaune, chrono relancé au prochain passage de la ligne
@@ -983,7 +998,7 @@ function retourStand(){if(!standOK()||raceHold||pitT>0)return;
  v=0;rv=0;revT=0;yaw=0;lapBad=false;lapOff=0;ghRec=[];lsPrev=NaN;if(ghostM)ghostM.visible=false;
  hintTxt='🅿 Retour aux stands : le tour en cours est annulé';hintUntil=gnow()+3500;}
 function startDrive(m){
- rpClear();rpWas=false;locSwap();PM=phyMode();kStyle(PM);computeProf();delS=0;
+ mpxReset();rpClear();rpWas=false;locSwap();PM=phyMode();kStyle(PM);computeProf();delS=0;
  const deja=driving;driving=true;stage.classList.add('drive');hud.hidden=false;document.body.style.overflow='hidden';
  cv.style.touchAction='none';secReset();setView(VPREF);lbSet(false);lkRaz();{const base=!!(RC&&RC.online);garPerf(base);kartLook(base);}kart.scale.setScalar(1);dmgReset();tireW=0;tireBal=0;thr=0;brkP=0;yaw=0;rv=0;revT=0;tT=[40,40,40,40];wr=[0,0,0,0];pitT=0;pitDone=0;lastMsg='';$('tires').style.display=pitSp.length?'':'none';sun.castShadow=true;if(!deja)sndStart();setCtrl(ctrl);
  if(!deja)try{const rf=stage.requestFullscreen||stage.webkitRequestFullscreen,lk=()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}};if(rf&&!document.fullscreenElement)Promise.resolve(rf.call(stage)).then(lk).catch(()=>{});else lk();}catch(e){}
@@ -998,7 +1013,7 @@ function startDrive(m){
  $('nlap').textContent=1;$('last').textContent='-';$('best').textContent=bestT?fmt(bestT):'-';$('lap').textContent='0:00.000';
 }
 function stop(){
- if(RP)rpClose();rpClear();locBack();driving=false;stage.classList.remove('drive');hud.hidden=true;document.body.style.overflow='';
+ mpxReset();if(RP)rpClose();rpClear();locBack();driving=false;stage.classList.remove('drive');hud.hidden=true;document.body.style.overflow='';
  cv.style.touchAction='pan-y';cam.fov=42;cam.near=1;cam.updateProjectionMatrix();kh.visible=torso.visible=true;nz1.forEach(m=>{m.visible=true;});fw.forEach(w=>{w.rotation.y=0;});kart.scale.setScalar(8);dmgReset();if(PM!==PHY){PM=PHY;computeProf();}kStyle(PM);gas=brk=false;padRaz();if(pauseOn){pauseSet(false);}sndStop();gyroStop();sun.castShadow=false;try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock();}catch(e){}
  orient();fxx.clearRect(0,0,fxc.width,fxc.height);msg('');
  specOff();clearRace();gridMarks(0,-1);RC=null;stage.classList.remove('crs');$('secBig').className='';secBigU=0;lbSet(false);lkRaz();$('feux').hidden=true;$('cd').className='';kartLook(false);garPerf(false);raceHold=false;$('cd').textContent='';$('rpos').textContent='';$('res').hidden=true;if(ghostM){S.remove(ghostM);ghostM=null;}ghBest=null;setWx(0);
@@ -1145,14 +1160,86 @@ $('rpV').onclick=()=>{if(!RP)return;const v4=[.25,.5,1,2];RP.spd=v4[(v4.indexOf(
 $('rpC').onclick=()=>{if(!RP)return;RP.cam=(RP.cam+1)%3;RP.ti=-1;rpUI();rpApply(0);};
 $('rpG').onclick=()=>{if(!RP||!RP.ref)return;RP.cmp=!RP.cmp;rpUI();rpApply(0);};
 {const sl=$('rpS');sl.addEventListener('input',()=>{if(!RP)return;RP.t=(+sl.value/1000)*RP.L.s[RP.L.s.length-RPN];RP.ct=rpAt(RP.L,RP.t).th;rpApply(0);});sl.addEventListener('pointerdown',()=>{if(RP)RP.drag=true;});for(const t of['pointerup','pointercancel','change'])sl.addEventListener(t,()=>{if(RP)RP.drag=false;});}
+// ===== Multijoueur : fantôme anti-torpille =====
+// Tu arrives beaucoup trop vite DANS un virage sur un kart (même en freinant fort tu le percuterais) → ton kart devient transparent
+// et traverse les autres pendant 3 s ; si tu sors de la piste pendant ce temps, tu restes fantôme jusqu'à 10 s après être revenu sur la piste.
+// En ligne droite : jamais de fantôme (on a le droit de se toucher). Pas de compteur (plus de 3e fois).
+// Pousser : tu percutes un kart (par l'arrière ou le côté) qui était sur la piste, il sort de la piste dans les 2 s et toi non →
+//   passage aux stands avant la fin du tour + arrêt de 3 s dans ton box (pas de changement de pneus pendant la pénalité).
+//   Si tu ne vas pas aux stands, un mur invisible (pour toi seul) ferme la piste juste après l'entrée des stands.
+//   Faute après l'entrée des stands : au tour suivant ; dans le dernier tour de la course : +5 s sur ton temps final.
+// C'est le téléphone du fautif qui décide, puis il prévient les autres (message 'pn') ; le fantôme est annoncé dans ses positions (g:1).
+// Réglages (à ajuster selon les parties) : coin = un virage est un endroit où la vitesse de virage est sous 85 % de la vitesse max du circuit ;
+// trop/marge = fantôme si tu y es à plus de 1,25 × cette vitesse + 2 m/s ; ecart = au moins 5,5 m/s (20 km/h) de plus que le kart visé, même après freinage ;
+// dist = kart visé à moins de 10 m devant ; rot = vitesse de rotation max affichée pour les karts des autres (rad/s).
+const MPXR={coin:.85,trop:1.25,marge:2,ecart:5.5,dist:10,frein:12,rot:4};
+const MPX={gh:false,ghU:0,ghOff:false,n:0,fix:0,pm:null,hold:0,srv:false,np:false,pen:null,p5:0,ct:{},wl:null,lx:0,lz:0};
+const mpxRace=()=>!!(RC&&RC.online&&(!RC.ses||RC.ses==='course'));
+const mpxOn=()=>!!(RC&&RC.online&&!SPEC&&!RC.spec&&driving&&!RC.done);
+function mpxReset(){Object.assign(MPX,{gh:false,ghU:0,ghOff:false,n:0,fix:0,pm:null,hold:0,srv:false,np:false,pen:null,p5:0,ct:{},wl:null});ghLook(kart,false);}
+// kart transparent (fantôme) : matériaux remplacés par des copies transparentes, puis remis
+function ghLook(o,on){if(!o||!!o.userData.gh===!!on)return;o.traverse(m=>{if(!m.isMesh||!m.material||Array.isArray(m.material))return;if(on){if(!m.userData.mat0){m.userData.mat0=m.material;const c=m.material.clone();c.transparent=true;c.opacity=.32;c.depthWrite=false;m.material=c;}}else if(m.userData.mat0){m.material=m.userData.mat0;delete m.userData.mat0;}});o.userData.gh=!!on;}
+// entrée des stands (échantillon de la piste) et point où la voie est bien séparée de la piste (mur invisible)
+function mpxWall(){if(MPX.wl&&MPX.wl.c===cur)return MPX.wl;let r=null;if(pitSp.length>4){const nr=q=>{let b=0,d=1e18;for(let j=0;j<400;j++){const e=(sp[j].x-q.x)**2+(sp[j].z-q.z)**2;if(e<d){d=e;b=j;}}return [b,Math.sqrt(d)];};
+ const e=nr(pitSp[0])[0];for(let k=1;k<pitSp.length;k++){const q=nr(pitSp[k]);if(q[1]>offD+4.5){r={e,w:q[0]};break;}}}MPX.wl={c:cur,e:r?r.e:-1,w:r?r.w:-1};return MPX.wl;}
+// un point est-il hors de la piste (et pas dans la voie des stands) ?
+function mpxHors(x,z){let d=1e18;for(let j=0;j<400;j+=1){const e=(sp[j].x-x)**2+(sp[j].z-z)**2;if(e<d)d=e;}if(Math.sqrt(d)<=offD+1.2)return false;for(const q of pitSp)if((q.x-x)**2+(q.z-z)**2<14)return false;return true;}
+// vraiment dans la voie des stands (pas seulement sur la piste qui la longe)
+const mpxVoie=()=>enStand&&Math.abs(lsG)>offD+3;
+function mpxSay(k,o){mpSend(Object.assign({t:'pn',k},o||{}));}
+function mpxHint(t,ms){hintTxt=t;hintUntil=gnow()+(ms||4500);}
+// pénalité « poussé hors piste »
+function mpxPen(vic,now){if(MPX.pen)return;const W=mpxWall(),due=W.e>=0&&acc<W.e-3?nLap:nLap+1;
+ if(W.e<0||(mpxRace()&&due>RC.laps)){MPX.p5+=5000;mpxHint('⚠️ Pénalité : tu as poussé '+vic+' hors piste → +5 s sur ton temps final',6000);mpxSay('p5',{v:vic});return;}
+ MPX.pen={due,lane:false,v:vic};mpxHint('⚠️ Pénalité : tu as poussé '+vic+' hors piste → passe par les stands et arrête-toi 3 s dans ton box'+(due>nLap?' (au prochain tour)':''),7000);mpxSay('pen',{v:vic});}
+// premier contact avec un kart distant : on retient qui a percuté qui
+function mpxHit(a,cl,ux,uz,now){if(!mpxOn()||!a.id||MPX.gh||a.gh||a.sil)return;const fr=Math.cos(th)*ux+Math.sin(th)*uz;
+ if(cl>1.6&&fr>-.2&&!enStand&&!mpxHors(a.m.position.x,a.m.position.z))MPX.ct[a.id]={t:now,n:a.n};}
+// es-tu dans un virage ? (vitesse de virage de l'endroit où tu es, sinon false)
+function mpxVirage(){if(prof.length!==400)return false;if(!MPX.pm||MPX.pm.c!==cur||MPX.pm.k!==prof)MPX.pm={c:cur,k:prof,m:Math.max(...prof)};let p=1e9;for(let j=-2;j<=3;j++)p=Math.min(p,prof[(idx+j+400)%400]);return p<MPXR.coin*MPX.pm.m?p:false;}
+// chaque image (avant les contacts) : détection du fantôme et durée du fantôme
+function mpxTick(now,off){if(!mpxOn()){if(MPX.gh){MPX.gh=false;ghLook(kart,false);}return;}
+ if(!MPX.gh&&MPX.hold<=now&&v>4){const pc=mpxVirage();
+  if(pc&&v>pc*MPXR.trop+MPXR.marge){const bd=PM?LOC.fr:MPXR.frein;
+   for(const a of aiList){if(!a.net||a.gone||a.fh||a.gh||a.sil)continue;const dx=a.m.position.x-pos.x,dz=a.m.position.z-pos.z,d=Math.hypot(dx,dz);if(d>MPXR.dist||d<.5)continue;const ux=dx/d,uz=dz/d;if(Math.cos(th)*ux+Math.sin(th)*uz<.5)continue;
+    const av=a.net.v||0,at=a.th||0,cl=(Math.cos(th)*v-Math.cos(at)*av)*ux+(Math.sin(th)*v-Math.sin(at)*av)*uz;if(cl<MPXR.ecart)continue;
+    const vImp=Math.sqrt(Math.max(0,v*v-2*bd*Math.max(0,d-1.6)));if(vImp-av<MPXR.ecart)continue;
+    MPX.n++;MPX.gh=true;MPX.ghU=now+3000;MPX.ghOff=false;ghLook(kart,true);mpxHint('👻 Trop vite sur '+a.n+' dans le virage : tu passes en fantôme 3 s',4500);mpxSay('gh',{});
+    break;}}}
+ if(MPX.gh){const out=off||inSandF;if(out){MPX.ghOff=true;MPX.ghU=Infinity;}else if(MPX.ghOff){MPX.ghOff=false;MPX.ghU=now+10000;mpxHint('👻 De retour sur la piste : encore fantôme 10 s',3500);}
+  if(now>MPX.ghU&&!aiList.some(a=>a.net&&!a.gone&&!a.fh&&!a.sil&&Math.hypot(a.m.position.x-pos.x,a.m.position.z-pos.z)<2.4)){MPX.gh=false;ghLook(kart,false);mpxHint('Tu n’es plus fantôme',2000);}}
+ // pousser hors piste : celui qu'on a percuté sort de la piste dans les 2 s, et nous non
+ for(const id in MPX.ct){const c=MPX.ct[id],a=remotes[id];if(!a||now-c.t>2000){delete MPX.ct[id];continue;}if(mpxHors(a.m.position.x,a.m.position.z)&&!off&&!inSandF){MPX.ct={};mpxPen(c.n,now);break;}}
+ // pénalité pas faite : voie des stands prise ou non, tour suivant, dernier tour
+ const P=MPX.pen;if(P){if(mpxVoie())P.lane=true;else if(!enStand&&P.lane&&MPX.hold<=now){P.lane=false;const W=mpxWall();P.due=acc<W.e-3?nLap:nLap+1;}
+  if(!P.lane&&nLap>P.due)P.due=nLap;
+  if(mpxRace()&&P.due>RC.laps){MPX.pen=null;MPX.p5+=5000;mpxHint('⚠️ Pénalité pas faite : +5 s sur ton temps final',5000);mpxSay('p5',{v:P.v});}}}
+// mur invisible : pénalité à faire ce tour-ci, on ne peut pas dépasser l'entrée des stands par la piste
+function mpxMur(i0,i1,inPit){const P=MPX.pen;if(!mpxOn()||!P||P.lane||inPit||nLap<P.due)return false;const W=mpxWall();if(W.w<0)return false;const a=(W.w-i0+400)%400,b=(i1-i0+400)%400;return b>0&&b<60&&a>0&&a<=b;}
+// au box : arrêt de pénalité (3 s) ; pas de changement de pneus pendant ce temps ni juste après (on repart sans arrêt pneus)
+function mpxPit(now,inBox){if(!(RC&&RC.online))return false;
+ if(MPX.hold>now){v=0;return true;}
+ if(MPX.hold){MPX.hold=0;MPX.np=true;if(MPX.srv){MPX.srv=false;MPX.pen=null;mpxHint('✅ Pénalité faite : tu peux repartir',3500);mpxSay('srv');}}
+ if(MPX.pen&&inBox&&v<1.2&&mpxOn()){MPX.hold=now+3000;MPX.srv=true;v=0;return true;}
+ if(MPX.np){if(v>2||!inBox)MPX.np=false;else return true;}
+ return false;}
+function mpxMsg(now){if(!(RC&&RC.online)||SPEC)return;if(MPX.hold>now)msg('⛔ Pénalité : arrêt dans ton box… '+Math.ceil((MPX.hold-now)/1000)+' s');
+ else if(MPX.pen&&!(now<hintUntil))msg('⚠️ Pénalité : passe par les stands et arrête-toi 3 s dans ton box'+(nLap<MPX.pen.due?' (au prochain tour)':''));
+ else if(MPX.gh&&!(now<hintUntil))msg('👻 Fantôme'+(MPX.ghOff?' : reviens sur la piste':' : '+Math.max(0,Math.ceil((MPX.ghU-now)/1000))+' s'));}
+// message d'un autre joueur
+function mpxRecu(m){const a=remotes[m.id],n=a?a.n:'Un joueur',vic=m.v?String(m.v).slice(0,20):'';
+ const t=m.k==='pen'?'⚠️ '+n+' : pénalité ('+(vic?'a poussé '+vic+' hors piste':'a poussé un kart hors piste')+') → stands + 3 s':m.k==='p5'?'⚠️ '+n+' : +5 s sur son temps final (a poussé '+(vic||'un kart')+' hors piste)':m.k==='srv'?'✅ '+n+' a fait sa pénalité':m.k==='gh'?'👻 '+n+' arrivait trop vite : fantôme 3 s':'';
+ if(t)mpxHint(t,4500);}
+// karts des autres : rotation anormale corrigée (au plus une fois par seconde et demie et par kart)
+function mpxFix(a,now){if(now-(a.fixT||-1e9)>1500)MPX.fix++;a.fixT=now;}
 function pauseSet(on){if(on===pauseOn)return;if(on&&!driving)return;const t=performance.now();
  if(on){pauseOn=true;pause0=t;pauseLive=!!(RC&&RC.online);gas=brk=false;padRaz();thr=0;
   try{if(gn&&au)gn.gain.setTargetAtTime(0,au.currentTime,.04);}catch(e){}
-  $('pzi').textContent=pauseLive?'Multijoueur : la course continue pendant que tu règles (ton kart lâche les gaz).':'';$('pz').hidden=false;rpBtn();}
+  $('pzi').textContent=pauseLive?'Multijoueur : la course continue pendant que tu règles (ton kart lâche les gaz). Karts des autres : '+(MPX.fix?MPX.fix+' rotation'+(MPX.fix>1?'s':'')+' anormale'+(MPX.fix>1?'s':'')+' corrigée'+(MPX.fix>1?'s':''):'aucune rotation anormale')+'.':'';$('pz').hidden=false;rpBtn();}
  else{if(RP)rpClose();if(layOn)layEnd();if(!pauseLive)pauseAcc+=t-pause0;pauseOn=false;pauseLive=false;$('pz').hidden=true;}}
 $('pzb').onclick=()=>pauseSet(true);$('pzr').onclick=()=>pauseSet(false);
 $('pzh').onclick=()=>{$('quit').onclick();pauseSet(false);if(!driving)showHome();};$('quit').addEventListener('click',()=>pauseSet(false));
-$('quit').onclick=()=>{if(RC&&(RC.wk==='el'||RC.wk==='q')&&!RC.fin&&driving){wkFin();return;}if(RC&&RC.spec&&mp.host&&SES&&typeof confirm==='function'&&!confirm('Tu es l’hôte : si tu quittes, les sessions suivantes ne seront plus lancées pour les autres. Quitter quand même ?'))return;if(sesQuitBtn())return;stop();place();};
+$('quit').onclick=()=>{if(mp.prev){mpPrevFin();place();renderInfo();return;}if(RC&&(RC.wk==='el'||RC.wk==='q')&&!RC.fin&&driving){wkFin();return;}if(RC&&RC.spec&&mp.host&&SES&&typeof confirm==='function'&&!confirm('Tu es l’hôte : si tu quittes, les sessions suivantes ne seront plus lancées pour les autres. Quitter quand même ?'))return;if(sesQuitBtn())return;stop();place();};
 addEventListener('keydown',e=>{keys[e.key]=true;});addEventListener('keyup',e=>{keys[e.key]=false;});
 function msg(t){if(t!==lastMsg){lastMsg=t;$('msg').textContent=t;}}
 const fxc=$('fx'),fxx=fxc.getContext('2d');
@@ -1316,42 +1403,60 @@ function initRace(){clearRace();RC.up=RC.career&&!RC.online?{m:UPM,a:UPA,f:UPF}:
  gridMarks((!ses&&!wkS)||RC.ses==='ch'?n:0,RC.ses==='ch'?my:-1);if(!ses&&!wkS)feux3D();   // cases de grille peintes pour toutes les courses (solo, carrière, multi)
  raceHold=!wkS;}
 function mpGone(a){if(a.gone)return;a.gone=true;if(a.fin===null){a.fin=1e12;a.ab=true;}S.remove(a.m);}
+// contact avec un autre kart : les deux karts ne passent plus l'un dans l'autre (boîte de 1,85 m de long sur 1,25 m de large).
+// Par le côté : chacun est poussé de la moitié (un kart d'un autre joueur ne bouge pas chez toi : tu es poussé de tout) ;
+// par l'avant ou l'arrière : tu es repoussé hors du kart et, si tu le percutes par l'arrière, tu reprends sa vitesse.
+// Contact par le coin (décalés de plus de 0,8 m) : on glisse à côté au lieu de buter.
+const KCL=1.85,KCW=1.25;
+function kartSep(a,fx,fy,px,py){const c=Math.cos(th),sn=Math.sin(th);
+ if(py<px||Math.abs(fy)>.8){const sy=Math.sign(fy)||1,k=a.net?1:.5;pos.x+=sn*sy*py*k;pos.z-=c*sy*py*k;if(!a.net&&a.lc!==undefined){const nn=nvecI(((Math.floor(a.p)%400)+400)%400),hw=((curD&&curD.hw)||4)-.6;a.lc=Math.max(-hw,Math.min(hw,a.lc+(-sn*nn[0]+c*nn[1])*sy*py*.5));}}   // le bot part de l'autre côté (direction du côté ramenée à l'axe de la piste)
+ else{const sx=Math.sign(fx)||1;pos.x-=c*sx*px;pos.z-=sn*sx*px;if(sx>0){const av=a.net?a.net.v||0:a.v||0;if(v>av)v=Math.max(0,av);}}}
 function updAI(dt,now){const go=now>=RC.t0,L=RC.laps*400,wf=wxK===2?.88:1;
  for(const a of aiList){
-  if(a.r&&!a.gone&&a.fin===null&&now>RC.t0+4000&&now-(a.net?a.net.t:RC.t0)>6000){mpGone(a);continue;}
+  if(a.r&&!a.gone&&a.fin===null&&now>RC.t0+4000&&now-(a.net?a.net.t:RC.t0)>45000){mpGone(a);continue;}   // 45 s sans nouvelles (le serveur prévient bien avant s'il est vraiment parti)
   if(a.gone)continue;
   if(a.hide&&!a.net){a.m.visible=false;continue;}
-  if(a.r&&a.net){if(a.fin!==null&&now-a.net.t>1500){a.m.visible=false;a.fh=true;continue;}a.fh=false;a.m.visible=true;if(a.th===undefined)a.th=a.net.th;const age=Math.min(.15,(now-a.net.t)/1000),tx=a.net.x+Math.cos(a.net.th)*a.net.v*age,tz=a.net.z+Math.sin(a.net.th)*a.net.v*age,f=Math.min(1,dt*14);
-   a.m.position.x+=(tx-a.m.position.x)*f;a.m.position.z+=(tz-a.m.position.z)*f;a.m.position.y=.2+elv(a.m.position.x,a.m.position.z);a.th+=Math.atan2(Math.sin(a.net.th-a.th),Math.cos(a.net.th-a.th))*f;a.m.rotation.y=-a.th;continue;}
+  if(a.r&&a.net){if(a.fin!==null&&now-a.net.t>1500){a.m.visible=false;a.fh=true;continue;}if(a.fin===null&&now-a.net.t>6000){a.m.visible=false;a.sil=true;continue;}   // muet depuis 6 s (Wi-Fi) : caché, il réapparaît dès qu'il renvoie sa position
+   a.fh=false;a.m.visible=true;const N=a.net;if(a.th===undefined||a.snap){a.th=N.th;a.m.position.x=N.x;a.m.position.z=N.z;a.snap=false;}
+   // cap affiché : celui envoyé, sauf s'il contredit la trajectoire (kart « à l'envers ») ; rotation limitée à celle d'un vrai kart, par le plus court
+   let tth=N.th;if(N.md!==undefined&&now-N.mdT<400&&N.v>3&&Math.abs(Math.atan2(Math.sin(tth-N.md),Math.cos(tth-N.md)))>1.75){tth=N.md;mpxFix(a,now);}
+   const age=Math.min(.15,(now-N.t)/1000),tx=N.x+Math.cos(tth)*N.v*age,tz=N.z+Math.sin(tth)*N.v*age,f=Math.min(1,dt*14);
+   a.m.position.x+=(tx-a.m.position.x)*f;a.m.position.z+=(tz-a.m.position.z)*f;a.m.position.y=.2+elv(a.m.position.x,a.m.position.z);
+   const dth=Math.atan2(Math.sin(tth-a.th),Math.cos(tth-a.th)),mxr=MPXR.rot*Math.max(dt,1/120);if(Math.abs(dth)>1.05&&N.v>3)mpxFix(a,now);
+   a.th+=Math.max(-mxr,Math.min(mxr,dth*f));a.m.rotation.y=-a.th;continue;}
   if(a.done||(a.t0s&&now<a.t0s)){a.m.visible=false;continue;}if(a.t0s&&!a.m.visible&&!a.ab)a.m.visible=true;
   if(go&&!a.r&&a.fin===null&&(a.pit||(a.pe!=null&&a.p>=a.pe))){aiPit(a,dt,now);continue;}
   if(go&&!a.r&&a.stops)a.age=(a.age||0)+dt;   // pneus des IA : jusqu'à 4 % plus lents en fin de relais, neufs après l'arrêt
-  if(go&&!a.r){const p0=a.p,i0=((Math.floor(a.p)%400)+400)%400;let vt=(RC.pAI||prof)[i0]*a.skill*wf*(a.stops?1-Math.min(.04,(a.age||0)*1e-4):1)*(a.pm||1);if(a.yld>0){a.yld-=dt;vt*=.9;}if(a.force>0)a.force-=dt;
+  if(go&&!a.r){const p0=a.p,i0=((Math.floor(a.p)%400)+400)%400;let vt=(RC.pAI||prof)[i0]*a.skill*wf*(a.stops?1-Math.min(.04,(a.age||0)*1e-4):1)*(a.pm||1);if(a.yld>0){a.yld-=dt;vt*=.9;}if(a.force>0)a.force-=dt;if(a.ovT>0&&a.ovF)vt*=1.04;else a.ovF=false;/* en train de dépasser un bot plus lent : il pousse un peu plus */
     if(FL){if(a.inc){const e=now-a.inc.t;if(e<1400+a.inc.st)vt=0;else{vt=Math.min(vt,5);if(e>4400+a.inc.st){a.inc.z.t1=now+1500;a.inc=null;}}}else if(FL.red)vt=0;else if(inYellow(i0,now,25,10))vt*=.9;}
     const i9=(i0+1)%400,sA=ELV?(elv(sp[i9].x,sp[i9].z)-elv(sp[i0].x,sp[i0].z))/RC.ds:0;{const ua=RC.up?RC.up.a:1,uf=RC.up?RC.up.f:1;a.v+=Math.max(-(PM?LOC.fr*.85:9)*uf*dt,Math.min(((PM?Math.min(LOC.a0,LOC.pw/Math.max(a.v,2.5)):6.5)*ua-PENTE*9.81*sA)*dt,vt-a.v));}a.p+=a.v*dt/RC.ds;if(a.fin===null&&a.p>=L)a.fin=now-RC.t0;
     {const lk=Math.floor(a.p/400);if(a.lk===undefined)a.lk=lk;else if(lk!==a.lk){a.lk=lk;if(RC.wk==='el'||RC.wk==='q')wkAiLap(a,now);if(flagOn()&&!a.inc&&a.incAt==null&&Math.random()<(RC.wk==='course'||!RC.wk?.03:.02)*(wxK===2?2:1))a.incAt=a.p+20+Math.random()*340;}
      if(a.incAt!=null&&a.p>=a.incAt&&flagOn()&&!FL.red&&!a.inc)aiInc(a,now,i0);}
     // kart IA juste devant sur la même ligne : on se décale pour dépasser, et on ne passe pas au travers en attendant
     for(const b of aiList){if(b===a||b.r||b.gone||b.pit||b.lc===undefined||a.lc===undefined)continue;const dp=(b.p-a.p)*RC.ds,dl=b.lc-a.lc;
-     if(dp>0&&dp<3.4&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!(FL&&inYellow(i0,now,25,10))){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(b.lc-a.ovS*1.7)>hwA&&Math.abs(b.lc+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;}a.ovT=2.5;
-      if(dp<2.2){a.v=Math.min(a.v,b.v);a.p=Math.max(p0,Math.min(a.p,b.p-2.2/RC.ds));}}}
+     if(dp>0&&dp<(a.skill>b.skill?6:3.4)&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!(FL&&inYellow(i0,now,25,10))){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(b.lc-a.ovS*1.7)>hwA&&Math.abs(b.lc+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;a.ovT=2.5;}else if(a.ovT>0&&a.ovS&&!(FL&&inYellow(i0,now,25,10)))a.ovT=2.5;/* dépassement déjà commencé : il continue (pas sous drapeau jaune) */a.ovF=a.skill>b.skill&&!(FL&&inYellow(i0,now,25,10));
+      if(dp<2.2){a.v=Math.min(a.v,b.v);a.p=Math.max(p0,Math.min(a.p,b.p-2.2/RC.ds));}}
+     // virages : à la corde, 2,2 m sur l'axe de la piste peuvent faire moins d'un kart de long → distance réelle
+     if(dp>0&&dp<4&&Math.abs(dl)<KCW){const dr=Math.hypot(b.m.position.x-a.m.position.x,b.m.position.z-a.m.position.z);if(dr<KCL+.2){a.v=Math.min(a.v,b.v);a.p=Math.max(p0,a.p-(KCL+.2-dr)/RC.ds);}}
+     // côte à côte trop près : on s'écarte (chacun de la moitié)
+     if(Math.abs(dp)<KCL&&Math.abs(dl)<KCW+.1){const e=(KCW+.1-Math.abs(dl))*.5,hwA=((curD&&curD.hw)||4)-.6;a.lc=Math.max(-hwA,Math.min(hwA,a.lc-(Math.sign(dl)||1)*e));}}
     if(driving&&!RC.spec&&!SPEC&&!(a.force>0)&&!a.inc){const dp=dmod(pProg()-a.p)*RC.ds,dl=lsG-a.lc;
      if(dp>0&&dp<3.4&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!(FL&&inYellow(i0,now,25,10))){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(lsG-a.ovS*1.7)>hwA&&Math.abs(lsG+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;a.ovT=2.5;}
       if(dp<2.2){a.v=Math.min(a.v,v);a.p=Math.max(p0,a.p-(2.2-dp)/RC.ds);}}}}
   // trajectoire : case de grille au départ, puis la corde (intérieur des virages, préparée en avance) avec un petit écart propre à chaque pilote
   const pf=Math.floor(a.p),fr=a.p-pf,i0=((pf%400)+400)%400,i1=(i0+1)%400,nn=nvecI(i0),n1=nvecI(i1);
-  if(a.lc===undefined)a.lc=a.lane;if(go){a.ovT=Math.max(0,(a.ovT||0)-dt);const hwA=((curD&&curD.hw)||4)-1.1,tgL=a.inc?a.inc.s*(now-a.inc.t<1400+a.inc.st?hwA+3.6:hwA):a.yld>0?-Math.sign(lsG||1)*hwA:Math.max(-hwA,Math.min(hwA,(rLine[i0]*(1-fr)+rLine[i1]*fr)+((a.ix%3)-1)*.7+(a.ovT>0?a.ovS*1.7:0))),lim=rIn[i0],tgI=a.inc?tgL:lim>0?Math.min(tgL,lim):Math.max(tgL,lim),dl=(tgI-a.lc)*Math.min(1,dt*2.5),dm=(a.inc?.4:.22)*Math.max(a.v,a.inc?2:0)*dt;a.lc+=Math.max(-dm,Math.min(dm,dl));}   // déplacement latéral limité (≈ 12° au plus par rapport à la piste)
+  if(a.lc===undefined||!Number.isFinite(a.lc))a.lc=Number.isFinite(a.lane)?a.lane:0;if(go){a.ovT=Math.max(0,(a.ovT||0)-dt);const hwA=((curD&&curD.hw)||4)-1.1,tgL=a.inc?a.inc.s*(now-a.inc.t<1400+a.inc.st?hwA+3.6:hwA):a.yld>0?-Math.sign(lsG||1)*hwA:Math.max(-hwA,Math.min(hwA,(rLine[i0]*(1-fr)+rLine[i1]*fr)+((a.ix%3)-1)*.7+(a.ovT>0&&a.ovS?a.ovS*1.7:0))),lim=rIn[i0],tgI=a.inc||a.ovT>0?tgL:lim>0?Math.min(tgL,lim):Math.max(tgL,lim),dl=(tgI-a.lc)*Math.min(1,dt*2.5),dm=a.inc?Math.max(.4*a.v,now-a.inc.t<1400+a.inc.st?3:1)*dt:Math.max(.22*a.v,a.ovT>0?1:0)*dt;a.lc+=Math.max(-dm,Math.min(dm,dl));}   // déplacement latéral limité (≈ 12° au plus par rapport à la piste)
   const lane=a.lc,ox=sp[i0].x+(sp[i1].x-sp[i0].x)*fr+(nn[0]+(n1[0]-nn[0])*fr)*lane,oz=sp[i0].z+(sp[i1].z-sp[i0].z)*fr+(nn[1]+(n1[1]-nn[1])*fr)*lane;
   const mx=ox-a.m.position.x,mz=oz-a.m.position.z,md=Math.hypot(mx,mz);a.m.position.set(ox,.2,oz);
   // cap : direction réellement suivie (lissée), pas celle du segment, pour un kart qui tourne sans à-coups
   const tS=Math.atan2(sp[i1].z-sp[i0].z,sp[i1].x-sp[i0].x);if(a.th===undefined||!go)a.th=tS;else if(md>.005&&md<3&&mx*Math.cos(tS)+mz*Math.sin(tS)>.85*md){const tg=Math.atan2(mz,mx);a.th+=Math.atan2(Math.sin(tg-a.th),Math.cos(tg-a.th))*Math.min(1,dt*10);}
   a.m.rotation.y=-a.th;
   if(ELV){const ax=a.m.position.x,az=a.m.position.z;a.m.position.y=.2+elv(ax,az);a.m.rotation.z=Math.atan(elvPente(ax,az,Math.atan2(sp[i1].z-sp[i0].z,sp[i1].x-sp[i0].x)));}}}
-function standings(){const rows=RC.spec?[]:[{n:'Toi',p:(nLap-1)*400+acc,fin:RC.pf!=null?RC.pf+(FL?FL.pen:0):null,me:true}];for(const a of aiList)rows.push({n:a.n,p:a.p,fin:a.fin,ix:a.ix,ab:!!a.ab,id:a.id});for(const ix of RC.dnf||[])rows.push({n:AIN[ix%AIN.length][0],p:-1,fin:1e12,ix,ab:true});
+function standings(){const rows=RC.spec?[]:[{n:'Toi',p:(nLap-1)*400+acc,fin:RC.pf!=null?RC.pf+(FL?FL.pen:0)+(RC.online?MPX.p5:0):null,me:true}];for(const a of aiList)rows.push({n:a.n,p:a.p,fin:a.fin,ix:a.ix,ab:!!a.ab,id:a.id});for(const ix of RC.dnf||[])rows.push({n:AIN[ix%AIN.length][0],p:-1,fin:1e12,ix,ab:true});
  rows.sort((x,y)=>{if(x.fin!=null&&y.fin!=null)return x.fin-y.fin;if(x.fin!=null)return -1;if(y.fin!=null)return 1;return y.p-x.p;});return rows;}
 function raceTick(now,dt){if(RC.wk==='el'||RC.wk==='q'){wkTick(now,dt);return;}const rem=RC.t0-now,ses=!!(RC.ses&&RC.ses!=='course');raceHold=rem>0||(ses&&RC.pl);
  if(ses)$('cd').textContent=rem>0?String(Math.ceil(rem/1000)):(rem>-900&&!RC.sd?'GO !':'');
- else{feux(rem);const fn=RC.fT&&now-RC.fT<2600;$('cd').className=fn?'fin':'';$('cd').textContent=fn?'🏁 ARRIVÉE':'';}
+ else{feux(rem);const fn=RC.fT&&now-RC.fT<2600,mc=!fn&&RC.online&&!RC.spec&&rem<=3000&&rem>-900;$('cd').className=fn?'fin':mc?'mpcd':'';$('cd').textContent=fn?'🏁 ARRIVÉE':mc?(rem>0?String(Math.ceil(rem/1000)):'GO !'):'';}
  updAI(dt,now);if(ses){sesTick(now,rem);return;}const sd=standings();
  if(flagOn()){flagTick(now,dt);if(FL.red)redTick(now);else if(now>RC.t0&&!RC.done&&sd[0]){const ld=sd[0].p;
   if(RC.rainLap!=null&&ld>=RC.rainLap*400+150){RC.rainLap=null;flagRed(now,'trombes d’eau, piste inondée');}
@@ -1701,35 +1806,62 @@ function setG(k,v){if(k==='cwk'||k==='cdur'){wkOpt()[k==='cwk'?'wk':'dur']=v;sav
 function playFree(){if(cur!=='sb'&&!isU(cur))return;if(gm.type===2)RC={career:false,laps:gm.laps,skill:[.83,.92,.99][gm.ai],nai:5,wx:gm.wx,gridP:3};else RC=null;startDrive(gm.type===2?2:(curD&&curD.nopit?0:gm.start));}
 function playGP(){if(!CAR)newCar();if(!GPS[CAR.gp])return;wkStart(wkPhase());}
 const CFG0={cur:0,laps:3,wx:0,ess:0,essD:5,qual:0,qualF:1,qualD:5,ch:0,phys:0};
-const mp={ws:null,id:null,code:'',host:false,players:[],cfg:Object.assign({},CFG0),name:'',jc:'',err:'',st:'idle',v2:false,v3:false,spec:false},remotes={};let npLast=0;
+const mp={ws:null,id:null,code:'',host:false,players:[],cfg:Object.assign({},CFG0),name:'',jc:'',err:'',st:'idle',v2:false,v3:false,spec:false,q:[],again:{},reco:null,bye:false},remotes={};let npLast=0;
 try{mp.name=localStorage.getItem('kname')||'';}catch(e){}
 const saveName=()=>{try{localStorage.setItem('kname',mp.name);}catch(e){}};
 function mpOpen(cb){if(mp.ws&&mp.ws.readyState===1){cb();return;}mp.err='';
- try{const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);mp.ws=ws;ws.onopen=cb;ws.onmessage=e=>{try{mpMsg(JSON.parse(e.data));}catch(x){}};
-  ws.onclose=()=>{if(mp.st!=='idle'&&!mp.err)mp.err='Connexion perdue';mp.st='idle';mp.code='';mp.players=[];renderInfo();};
-  ws.onerror=()=>{mp.err='Serveur local introuvable. Lance serveur-kartoplus sur le PC et ouvre son adresse.';renderInfo();};}
+ try{const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);mp.ws=ws;ws.onopen=cb;ws.onmessage=e=>{mp.rx=performance.now();try{mpMsg(JSON.parse(e.data));}catch(x){}};
+  ws.onclose=()=>{if(mp.ws!==ws)return;if(mpRecoOk()){mpReco();return;}if(mp.st!=='idle'&&!mp.err)mp.err='Connexion perdue';mp.st='idle';mp.code='';mp.players=[];renderInfo();};
+  ws.onerror=()=>{if(mp.ws!==ws||mpRecoOk())return;mp.err='Serveur local introuvable. Lance serveur-kartoplus sur le PC et ouvre son adresse.';renderInfo();};}
  catch(e){mp.err='Multijoueur indisponible ici';renderInfo();}}
-const mpSend=o=>{if(mp.ws&&mp.ws.readyState===1)mp.ws.send(JSON.stringify(o));};
-function mpCreate(){saveName();mpOpen(()=>mpSend({t:'create',name:mp.name}));}
-function mpJoin(){saveName();mpOpen(()=>mpSend({t:'join',code:mp.jc,name:mp.name}));}
-function mpLeave(){mpSend({t:'leave'});mp.st='idle';mp.spec=false;mp.code='';mp.players=[];mp.host=false;if(mp.ws)mp.ws.close();renderInfo();}
+// messages importants gardés : renvoyés après une reconnexion (fin de course, fin de session, en place sur la grille, tours chronométrés)
+const MPQ={fin:1,sd:1,pl:1,tp:1};
+const mpSend=o=>{if(o&&MPQ[o.t]){if(o.t!=='tp')mp.again[o.t]=o;}const ok=mp.ws&&mp.ws.readyState===1&&!mp.reco;if(ok)mp.ws.send(JSON.stringify(o));else if(o&&MPQ[o.t]&&mp.code)mp.q.push(o);};
+// reconnexion : connexion coupée (Wi-Fi, Safari) pendant qu'on est dans une salle → on se reconnecte tout seul pendant 30 s et on reprend sa place
+const mpRecoOk=()=>!!(mp.v5&&mp.k&&mp.code&&!mp.bye);
+function mpReco(){const t=performance.now();if(!mp.reco){mp.reco={t0:t,n:0};mpToast('📶 Connexion perdue : reconnexion…');}
+ if(t-mp.reco.t0>30000){mp.reco=null;mp.err='Connexion perdue';mp.st='idle';mp.code='';mp.players=[];renderInfo();mpToast('❌ Reconnexion impossible');return;}
+ mp.reco.n++;setTimeout(()=>{if(!mp.reco)return;try{const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);mp.ws=ws;
+  ws.onopen=()=>ws.send(JSON.stringify({t:'rejoin',id:mp.id,k:mp.k,code:mp.code}));setTimeout(()=>{if(mp.reco&&mp.ws===ws){try{ws.close();}catch(e){}}},3000);   /* pas de réponse en 3 s : on réessaie */ws.onmessage=e=>{mp.rx=performance.now();try{mpMsg(JSON.parse(e.data));}catch(x){}};
+  ws.onclose=()=>{if(mp.ws===ws&&mp.reco)mpReco();else if(mp.ws===ws&&mpRecoOk())mpReco();};ws.onerror=()=>{};}catch(e){mpReco();}},mp.reco.n===1?300:1500);}
+function mpRejoint(){mp.reco=null;mpToast('✅ Reconnecté');const q=mp.q.splice(0);for(const o of q)mpSend(o);for(const k in mp.again)if(!q.includes(mp.again[k]))mpSend(mp.again[k]);}
+// signe de vie : un message toutes les 3 s ; plus rien reçu du serveur v5 depuis 9 s → on coupe pour se reconnecter
+function mpBeat(t){if(!mp.ws||mp.st==='idle'||!mp.code||mp.reco)return;if(mp.ws.readyState!==1)return;if(t-(mp.tx||0)>3000){mp.tx=t;mpSend({t:'pg'});}
+ if(mp.v5&&mp.rx&&t-mp.rx>9000){mp.rx=t;try{mp.ws.close();}catch(e){}}}
+function mpCreate(){saveName();mp.bye=false;mpOpen(()=>mpSend({t:'create',name:mp.name}));}
+function mpJoin(){saveName();mp.bye=false;mpOpen(()=>mpSend({t:'join',code:mp.jc,name:mp.name}));}
+function mpLeave(){mpSend({t:'leave'});mp.bye=true;mp.reco=null;mp.q=[];mp.again={};mp.st='idle';mp.spec=false;mp.code='';mp.players=[];mp.host=false;if(mp.ws)mp.ws.close();renderInfo();}
 function mpSpec(on){mpSend({t:'spec',on:on?1:0});}   // regarder sans participer (serveur v3)
 function mpCfg(k,v){if(!mp.host)return;mp.cfg[k]=v;mp.cfg.loc=locCopy();mpSend(Object.assign({t:'cfg'},mp.cfg));renderInfo();}
 // serveur v2 : week-end (sessions) piloté par l'hôte ; ancien serveur : course simple comme avant
 const mpStart=()=>{if(mp.v2)sesStart();else{mp.cfg.loc=locCopy();mpSend(Object.assign({t:'cfg'},mp.cfg));mpSend({t:'start'});}};
 function mpMsg(m){switch(m.t){
- case 'hello':mp.id=m.id;mp.v2=(m.v||0)>=2;mp.v3=(m.v||0)>=3;break;
- case 'room':mp.code=m.code;mp.host=m.host===mp.id;mp.players=m.players;{const me=(m.players||[]).find(p=>p.id===mp.id);mp.spec=!!(me&&me.spec);}mp.cfg=Object.assign({},CFG0,m.cfg);mp.st='lobby';mp.err='';gm.tab=2;if(mp.host&&!driving&&mp.locS!==mp.code&&JSON.stringify(mp.cfg.loc||null)!==JSON.stringify(locCopy())){mp.locS=mp.code;mpCfg('loc',locCopy());}/* une fois par salle : un ancien serveur ne renvoie pas loc */if(cur!==m.cfg.cur&&!driving)select(m.cfg.cur);else renderInfo();break;
- case 'err':mp.err=m.m;renderInfo();break;
- case 'go':mpGo(m);break;
- case 'ph':sesPhase(m);break;
+ case 'hello':mp.id=m.id;mp.v2=(m.v||0)>=2;mp.v3=(m.v||0)>=3;mp.v4=(m.v||0)>=4;mp.v5=(m.v||0)>=5;if(m.k)mp.k=m.k;break;
+ case 'rj':mpRejoint();break;
+ case 'room':mpArr(m);mp.code=m.code;mp.host=m.host===mp.id;mp.hostId=m.host;mp.players=m.players;{const me=(m.players||[]).find(p=>p.id===mp.id);mp.spec=!!(me&&me.spec);}mp.cfg=Object.assign({},CFG0,m.cfg);mp.st='lobby';mp.err='';gm.tab=2;if(mp.host&&!driving&&mp.locS!==mp.code&&JSON.stringify(mp.cfg.loc||null)!==JSON.stringify(locCopy())){mp.locS=mp.code;mpCfg('loc',locCopy());}/* une fois par salle : un ancien serveur ne renvoie pas loc */if(cur!==m.cfg.cur&&!driving)select(m.cfg.cur);else renderInfo();break;
+ case 'err':if(m.rj&&mp.reco){mp.reco=null;mp.st='idle';mp.code='';mp.players=[];mpToast('❌ '+m.m);}mp.err=m.m;renderInfo();break;
+ case 'go':if(m.rj&&RC&&RC.online&&driving)break;mp.again={};mpPrevFin();mpGo(m);break;
+ case 'ph':if(m.rj&&SES&&m.i===SES.i)break;mp.again={};mpPrevFin();sesPhase(m);break;
  case 'tp':if(SES)sesTp(m.id,m.ms,m.ok);break;
  case 'sd':if(SES)SES.done[m.id]=1;break;
  case 'pl':if(SES)SES.pl[m.id]=1;break;
- case 's':{if(Array.isArray(m.sb))for(let k=0;k<3;k++){const t=+m.sb[k];if(t>0&&(secAll[k]==null||t<secAll[k]))secAll[k]=t;}const a=remotes[m.id];if(a){a.net={x:m.x,z:m.z,th:m.th,v:m.v,t:gnow()};a.p=(m.l-1)*400+m.a;}break;}
+ case 's':{if(Array.isArray(m.sb))for(let k=0;k<3;k++){const t=+m.sb[k];if(t>0&&(secAll[k]==null||t<secAll[k]))secAll[k]=t;}const a=remotes[m.id];if(a&&!a.gone){const o=a.net,tn=gnow();let md=o?o.md:undefined,mdT=o?o.mdT:0;if(o&&tn-o.t<1000){const dx=m.x-o.x,dz=m.z-o.z;if(dx*dx+dz*dz>.04){md=Math.atan2(dz,dx);mdT=tn;}}if(!o||tn-o.t>1500||a.sil)a.snap=true;if(a.sil){a.sil=false;if(driving)mpToast('📶 '+a.n+' est de retour');}a.net={x:m.x,z:m.z,th:m.th,v:m.v,t:tn,md,mdT};a.p=(m.l-1)*400+m.a;a.gh=!!m.g;ghLook(a.m,a.gh);}break;}
  case 'fin':{const a=remotes[m.id];if(a&&a.fin===null)a.fin=m.ms;break;}
- case 'left':{const a=remotes[m.id];if(a)mpGone(a);if(SES)SES.gone[m.id]=1;break;}
+ case 'pn':if(RC&&RC.online)mpxRecu(m);break;
+ case 'left':{const a=remotes[m.id];if(a){mpGone(a);if(driving)mpToast('👋 '+a.n+' a quitté la course');}if(SES)SES.gone[m.id]=1;break;}
  case 'lobby':mp.st='lobby';SES=null;renderInfo();break;}}
+const mpEsc=t=>String(t==null?'':t).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
+// petit bandeau en haut de l'écran (salle d'attente et course) : « Zoé a rejoint la salle »
+let mpTT=0;function mpToast(t){const e=$('mpT');if(!e)return;e.textContent=t;e.hidden=false;clearTimeout(mpTT);mpTT=setTimeout(()=>{e.hidden=true;},3500);try{if(navigator.vibrate)navigator.vibrate(30);}catch(_){}}
+// arrivées / départs dans la salle (comparaison avec la liste précédente de la même salle)
+function mpArr(m){if(mp.code!==m.code||!mp.players)return;const av=new Map(mp.players.map(p=>[p.id,p.name])),ap=new Map((m.players||[]).map(p=>[p.id,p.name]));
+ for(const [id,n] of ap)if(!av.has(id)&&id!==mp.id)mpToast('🙋 '+n+' a rejoint la salle');
+ for(const [id,n] of av)if(!ap.has(id)&&id!==mp.id)mpToast('👋 '+n+' a quitté la salle');}
+function mpRdy(){const me=(mp.players||[]).find(p=>p.id===mp.id);mpSend({t:'rdy',on:me&&me.rdy?0:1});}
+function mpNom(){saveName();if(mp.v4&&mp.st==='lobby')mpSend({t:'nm',name:mp.name});}
+// essai des boutons depuis la salle : un tour libre sur le circuit choisi, avec l'éditeur « Placer les boutons » ouvert
+function mpPrev(){if(driving||mp.st!=='lobby')return;mp.prev=true;mp.ctl0=ctrl;if(ctrl===1)ctrl=0;RC=null;startDrive(2);layStart();hintTxt='✥ Place tes boutons, puis ✓ Terminé : retour à la salle';hintUntil=gnow()+5000;}
+function mpPrevFin(){if(!mp.prev)return;mp.prev=false;if(layOn)layEnd();if(pauseOn)pauseSet(false);if(driving)stop();if(mp.ctl0===1)ctrl=1;}
 function mpGo(m){if(cur!==m.cfg.cur)select(m.cfg.cur);const me=m.grid.indexOf(mp.id),sp=me<0;
  RC={online:true,career:false,laps:m.cfg.laps,skill:0,nai:sp?m.grid.length:m.grid.length-1,spec:sp,wx:m.cfg.wx,gridP:sp?-1:me,ids:m.grid,names:m.names,in:m.in};startDrive(2);if(sp)specOn();}
 // ---------- Week-end de course multijoueur (serveur v2) : essais libres, qualifications, tour de chauffe, course ----------
@@ -1839,7 +1971,12 @@ function multiUI(){
  if(!lan)return `<p class="lk">Le multijoueur en famille se joue en local : lance le serveur KartO+ sur un téléphone Android (appli Termux) ou sur un PC, puis ouvre l’adresse qu’il affiche (par exemple http://192.168.43.1:3000) sur chaque téléphone, Android ou iPhone, connecté au même Wi‑Fi ou à son partage de connexion.</p><button class="go" type="button" disabled>Serveur local requis</button>`;
  let h=mp.err?`<p class="lk" style="color:#d6372b">${mp.err}</p>`:'';
  if(mp.st!=='lobby')return h+`<div class="opt"><span>Ton nom</span><input class="inp" value="${mp.name}" maxlength="14" oninput="mp.name=this.value"></div><button class="go" type="button" onclick="mpCreate()">Créer une salle</button><div class="opt"><span>Ou rejoindre avec le code reçu</span><input class="inp" inputmode="numeric" maxlength="4" placeholder="Code" oninput="mp.jc=this.value"> <button class="go" type="button" onclick="mpJoin()">Rejoindre</button></div>`;
- h+=`<p class="lk">Salle <b style="font-size:24px;color:var(--ink)">${mp.code}</b> : donne ce code à ta famille.</p><p class="lk">Dans la salle : ${mp.players.length}/10 · Pilotes : ${mp.players.filter(p=>!p.spec).map(p=>p.name+(p.id===mp.host?' (hôte)':'')).join(', ')||'aucun'}${mp.players.some(p=>p.spec)?' · 👁 Regardent : '+mp.players.filter(p=>p.spec).map(p=>p.name+(p.id===mp.host?' (hôte)':'')).join(', '):''}</p>`;
+ {const pl=mp.players||[],me=pl.find(p=>p.id===mp.id)||{},nP=pl.filter(p=>!p.spec),nR=nP.filter(p=>p.rdy).length;
+  h+=`<div class="mpS"><div class="lk" style="margin:0">Salle · donne ce code à ta famille</div><div class="cd">${mpEsc(mp.code)}</div>`;
+  h+=`<div class="opt"><span>Ton pseudo</span><input class="inp" value="${mpEsc(mp.name)}" maxlength="14" oninput="mp.name=this.value" onchange="mpNom()">${mp.v4?'':'<small>Pour le changer ici : installe le nouveau serveur-kartoplus.js.</small>'}</div>`;
+  h+=`<div class="lk" style="margin:6px 0 0">Dans la salle : <b style="color:var(--ink)">${pl.length}/10</b>${mp.v4&&nP.length?` · prêts : <b style="color:var(--ink)">${nR}/${nP.length}</b>`:''}</div><div class="mpL">`+pl.map(p=>`<div class="mpP${p.rdy&&!p.spec?' ok':''}${p.id===mp.id?' me':''}"><b>${p.id===mp.hostId?'👑 ':''}${mpEsc(p.name)}</b><small>${p.spec?'👁 Regarde':mp.v4?(p.rdy?'✓ Prêt':'⏳ Pas encore prêt'):'🏎 Pilote'}${p.id===mp.id?' · toi':''}${p.id===mp.hostId?' · hôte':''}</small></div>`).join('')+`</div>`;
+  if(mp.v4&&!me.spec)h+=`<button class="go${me.rdy?' rdy':''}" type="button" onclick="mpRdy()">${me.rdy?'✓ Prêt ! (appuie pour annuler)':'Je suis prêt'}</button>`;
+  h+=`<div class="opt"><button class="go" type="button" onclick="mpPrev()" style="background:#2a2d33">✥ Essayer et placer mes boutons</button><small>Un essai sur le circuit avec l’éditeur des boutons ouvert. Si l’hôte lance pendant ce temps, tu rejoins la course directement.</small></div></div>`;}
  if(mp.v3)h+=`<div class="opt"><button class="go" type="button" onclick="mpSpec(${mp.spec?0:1})">${mp.spec?'🏎 Participer à la course':'👁 Regarder sans participer'}</button><small>${mp.spec?'Tu regardes : pendant la course, choisis caméra libre ou suivi d’un pilote.':'Pour suivre la course sans piloter : caméra libre ou suivi d’un pilote.'}</small></div>`;
  else h+=`<p class="lk">Regarder sans participer : installe le nouveau serveur-kartoplus.js sur le PC.</p>`;
  if(!mp.host){const q=mp.cfg.phys&&mp.cfg.loc?locClean(mp.cfg.loc):null;h+=`<p class="lk">Physique : <b style="color:var(--ink)">${mp.cfg.phys?'kart de location':'kart sport'}</b> (choisie par l’hôte)${q?` · réglages de l’hôte pour tout le monde : ${Math.round(q.vmax)} km/h max, puissance ${q.pw}, adhérence ${String(q.g).replace('.',',')}, freinage ${String(q.fr).replace('.',',')}`:mp.cfg.phys?' · réglages de l’hôte pour tout le monde':''}</p>`;}
@@ -1852,7 +1989,7 @@ function multiUI(){
   h+=`<div class="opt"><span>Course : nombre de tours</span>${segM(['3','5','8','10','15','20'],[3,5,8,10,15,20],c.laps,'laps')}</div>`;
   if(!mp.v2)h+=`<p class="lk">Essais libres, qualifications et tour de chauffe : installe le nouveau serveur-kartoplus.js sur le PC.</p>`;
   const nP=mp.players.filter(p=>!p.spec).length;
-  h+=`<p class="lk">${sesTxt(c)}${nP?'':' Il faut au moins un pilote : tout le monde regarde.'}</p><button class="go" type="button" ${nP?'':'disabled'} onclick="mpStart()">${mp.v2&&sesProg(c).length>1?'Lancer le week-end':'Lancer la course'}</button>`;}
+  h+=`<p class="lk">${sesTxt(c)}${nP?'':' Il faut au moins un pilote : tout le monde regarde.'}</p><button class="go" type="button" ${nP?'':'disabled'} onclick="mpStart()">${mp.v2&&sesProg(c).length>1?'Lancer le week-end':'Lancer la course'}${mp.v4&&nP?' ('+mp.players.filter(p=>!p.spec&&p.rdy).length+'/'+nP+' prêts)':''}</button>`;}
  else h+=`<p class="lk">${sesTxt(mp.cfg)} En attente de l’hôte…</p>`;
  return h+`<button class="go" type="button" onclick="mpLeave()">Quitter la salle</button>`;}
 const sm01=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
@@ -1993,7 +2130,7 @@ function layFix(){const nv=[];for(const id in LAYI){if(!layVis(id)){$(id).classL
 function layName(){for(const id in LAYI)$(id).classList.toggle('sel',id===laySel);const q=laySel&&layL[laySel];
  $('layn').textContent=q?LAYI[laySel]+' · taille '+Math.round(q.s*100)+' % · opacité '+Math.round((q.o||1)*100)+' %':'Touche un bouton pour le choisir, glisse-le pour le déplacer';}
 function layStart(){if(!driving||layOn)return;layOn=true;$('pz').hidden=true;stage.classList.add('lay');$('layb').hidden=false;layApply();layFix();laySel=null;layName();}
-function layEnd(){if(!layOn)return;layOn=false;layDr=null;laySel=null;stage.classList.remove('lay');for(const id in LAYI)$(id).classList.remove('mv','sel');$('layb').hidden=true;laySave();if(pauseOn)$('pz').hidden=false;}
+function layEnd(){if(!layOn)return;layOn=false;layDr=null;laySel=null;stage.classList.remove('lay');for(const id in LAYI)$(id).classList.remove('mv','sel');$('layb').hidden=true;laySave();if(pauseOn)$('pz').hidden=false;if(mp.prev){mpPrevFin();place();renderInfo();}}
 function layTaille(d){if(!laySel||!layL[laySel])return;const q=layL[laySel];q.s=Math.round(layC(q.s+d,.6,1.6)*10)/10;layPut(laySel,q);laySave();layName();}
 function layOpa(d){if(!laySel||!layL[laySel])return;const q=layL[laySel];q.o=Math.round(layC((q.o||1)+d,.15,1)*100)/100;layPut(laySel,q);laySave();layName();}
 function layDefaut(){try{localStorage.removeItem('klay'+ctrl);}catch(e){}layL={};for(const id in LAYI)layPut(id,null);layFix();laySel=null;layName();}
@@ -2058,6 +2195,10 @@ function hudGT(now){
  // delta
  const dl=$('dltv');if(profRef&&lapT!==null&&acc>=0){const a=Math.min(399.999,acc),i=Math.floor(a),r=profRef.t[i]+(profRef.t[i+1]-profRef.t[i])*(a-i);dltV=(now-lapT)-r;dl.textContent=fmtD(dltV);dl.className=Math.abs(dltV)<5?'d0':dltV>0?'dp':'dm';if(Math.abs(dltV)>=5)dl.className=dltV>0?'dp':'dm';}
  else{dltV=null;dl.textContent='--';dl.className='d0';}
+ // pénalités de la séance (restent affichées jusqu'à la fin)
+ {const q=[];if(FL&&RC&&!RC.online){if(FL.pen)q.push('⚠️ Pénalités : +'+FL.pen/1000+' s ('+FL.cnt.pen+')');if(FL.qpen)q.push('⚠️ Grille : '+FL.qpen+' places de pénalité');if(FL.qDel)q.push('⚠️ Tour annulé (drapeau jaune)');}
+  if(RC&&RC.online){if(MPX.p5)q.push('⚠️ Pénalité : +'+MPX.p5/1000+' s');if(MPX.pen)q.push('⚠️ À faire : stands + 3 s');}
+  const t=q.join(' · '),e=$('pnl');if(e&&e.textContent!==t)e.textContent=t;}
  // course : classement en direct à gauche
  const crs=!!(RC&&!RC.spec&&!RC.shown&&!(RC.ses&&RC.ses!=='course'));if(stage.classList.contains('crs')!==crs)stage.classList.toggle('crs',crs);
  if(crs)rankUpd(now);
@@ -2140,6 +2281,7 @@ function flagTick(now,dt){if(!flagOn())return;const P=pProg(),ds=RC.ds;
  // ta sortie de piste : drapeau jaune pour les autres dans cette zone
  if((offG||inSandF)&&v>2&&!enStand){if(FL.pz&&yAct(FL.pz,now)&&Math.abs(dmod(FL.pz.i-idx))<20)FL.pz.t1=now+3000;else{FL.pz={i:idx,t1:now+3000,me:1};FL.yz.push(FL.pz);}}
  FL.yz=FL.yz.filter(z=>yAct(z,now)||now-z.t1<4000);
+ for(const z of FL.yz)if(!z.me&&z.t1!=null&&now>=z.t1&&!z.vert){z.vert=1;FL.gr=now+3500;FL.gt='Fin de l’incident'+(z.a?' de '+z.a.n:'')+' : piste dégagée';}
  const ses=RC.wk==='el'||RC.wk==='q',timed=lapT!==null&&!lapBad&&!outL;
  let blu=null,blD=1e9;
  for(const a of aiList){if(a.r||a.gone||a.ab||a.done||!a.m.visible)continue;const dm=dmod(a.p-P)*ds;
@@ -2163,11 +2305,11 @@ function flagTick(now,dt){if(!flagOn())return;const P=pProg(),ds=RC.ds;
  else if(now<FL.bl&&FL.blA){k='b';t='Laisse passer '+FL.blA.n+(ses?' (tour rapide)':' (il te prend un tour)');}
  else if(now<FL.gr){k='v';t=FL.gt||'Piste dégagée';}
  else if(RC.chk){k='d';t='Fin de la séance : termine ton tour';}
- if(wasY&&k!=='j'&&k!=='r'){FL.gr=now+2500;FL.gt='Piste dégagée';if(!k){k='v';t='Piste dégagée';}}
+ if(wasY&&k!=='j'&&k!=='r'&&!(now<FL.gr)){FL.gr=now+2500;FL.gt='Piste dégagée';if(!k){k='v';t='Piste dégagée';}}
  if(k==='j'&&!wasY)FL.cnt.j++;
  if(k!==FL.sh||t!==FL.st){FL.sh=k;FL.st=t;const e=$('flg');e.className=k?'on '+k:'';e.innerHTML=k?'<i></i><span><b>'+FLN[k]+'</b>'+hEsc(t)+'</span>':'';}}
 // incidents des IA : sortie de piste (drapeau jaune), ou gros accident (drapeau rouge, abandon)
-function aiInc(a,now,i0,big){const s=rLine[i0]?-Math.sign(rLine[i0]):(a.ix%2?1:-1);a.inc={t:now,s,i:i0,big:!!big,st:3500+Math.random()*2500};a.incAt=null;const z={i:i0,t1:null,a};a.inc.z=z;FL.yz.push(z);if(big){a.inc.st=1e9;flagRed(now,'gros accident de '+a.n);}}
+function aiInc(a,now,i0,big){let s=rLine[i0]?-Math.sign(rLine[i0]):(a.ix%2?1:-1);if(Math.abs(a.lc||0)>2)s=Math.sign(a.lc);/* déjà d'un côté : il sort par ce côté */a.inc={t:now,s,i:i0,big:!!big,st:3500+Math.random()*2500};a.incAt=null;const z={i:i0,t1:null,a};a.inc.z=z;FL.yz.push(z);if(big){a.inc.st=1e9;flagRed(now,'gros accident de '+a.n);}}
 // ---------- Week-end de carrière : essais libres → qualifications → course ----------
 const WKN={el:'Essais libres',q:'Qualifications',course:'Course'},WKD=[[3,4],[6,7]];
 function wkOpt(){if(!CAR.opt)CAR.opt={wk:0,dur:0};return CAR.opt;}
@@ -2227,7 +2369,7 @@ function drive(dt){
  const dx=sp[idx].x-pos.x,dz=sp[idx].z-pos.z;let pd=1e9;
  for(let q=0;q<pitSp.length;q++){const ex=pitSp[q].x-pos.x,ez=pitSp[q].z-pos.z,dd=ex*ex+ez*ez;if(dd<pd)pd=dd;}
  let pb2=1e9;for(let q=0;q<boxSp.length;q++){const ex=boxSp[q].x-pos.x,ez=boxSp[q].z-pos.z,dd=ex*ex+ez*ez;if(dd<pb2)pb2=dd;}
- const inPit=pd<11.6||pb2<7.3;enStand=inPit;const off=Math.sqrt(dx*dx+dz*dz)>offD&&!inPit,lock=pitT>0||raceHold||!!(FL&&FL.red),real=pitSp.length>0;offG=off;
+ const inPit=pd<11.6||pb2<7.3;enStand=inPit;const off=Math.sqrt(dx*dx+dz*dz)>offD&&!inPit,lock=pitT>0||raceHold||!!(FL&&FL.red)||(RC&&RC.online&&MPX.hold>gnow()),real=pitSp.length>0;offG=off;
  thr+=((gs&&!lock?1:0)-thr)*Math.min(1,dt*(PM?(gs?3.2:6):(gs?5:10)));brkP+=((bk?1:0)-brkP)*Math.min(1,dt*(PM?(bk?2.2:8):(bk?7:12)));   // location : gaz plus lents à monter (carburateur, embrayage), pression de frein qui monte en ~0,5 s (appui court = freinage léger)
  const surf=inSandF?.4:off?.55:1;
  let gF=1,gR=1;
@@ -2255,13 +2397,15 @@ function drive(dt){
  if(RC&&RC.ses==='ch'){RC.rev=!RC.pl&&RC.g&&RC.g.near&&v<.05&&bk&&!raceHold;if(RC.rev){pos.x-=Math.cos(th)*1.2*dt;pos.z-=Math.sin(th)*1.2*dt;}}
  if(real&&off&&pitT===0){lapOff+=Math.max(v,5)*dt;if(lapOff>45)lapBad=true;}
  if(real&&pitT===0)secTick(gnow(),((pos.x-sp[idx].x)*-(sp[(idx+1)%400].z-sp[(idx+399)%400].z)+(pos.z-sp[idx].z)*(sp[(idx+1)%400].x-sp[(idx+399)%400].x))/(Math.hypot(sp[(idx+1)%400].x-sp[(idx+399)%400].x,sp[(idx+1)%400].z-sp[(idx+399)%400].z)||1),v,dt,inPit,idx);
- if(RC&&!raceHold)for(const a of aiList){if(a.gone||a.fh||(a.hide&&!a.net))continue;const dx3=a.m.position.x-pos.x,dz3=a.m.position.z-pos.z,d3=Math.hypot(dx3,dz3);if(d3<1.5){if(!a.ct){const ux=dx3/(d3||1),uz=dz3/(d3||1),av=a.net?a.net.v||0:a.v||0,at=a.th||0,cl=(Math.cos(th)*v-Math.cos(at)*av)*ux+(Math.sin(th)*v-Math.sin(at)*av)*uz;dmgHit(cl*1.3,Math.sign(-Math.sin(th)*ux+Math.cos(th)*uz),gnow());}a.ct=true;const f3=(1.5-d3)/1.5;pos.x-=dx3/(d3||1)*f3*.6;pos.z-=dz3/(d3||1)*f3*.6;v*=1-.5*f3*dt*10;}else if(d3>1.9)a.ct=false;}
+ if(RC&&RC.online)mpxTick(gnow(),off);
+ if(RC&&!raceHold)for(const a of aiList){if(a.gone||a.fh||(a.hide&&!a.net))continue;if(RC.online&&(MPX.gh||a.gh||a.sil))continue;const dx3=a.m.position.x-pos.x,dz3=a.m.position.z-pos.z,d3=Math.hypot(dx3,dz3),fx3=dx3*Math.cos(th)+dz3*Math.sin(th),fy3=-dx3*Math.sin(th)+dz3*Math.cos(th),px3=KCL-Math.abs(fx3),py3=KCW-Math.abs(fy3);if(px3>0&&py3>0){if(!a.ct){const ux=dx3/(d3||1),uz=dz3/(d3||1),av=a.net?a.net.v||0:a.v||0,at=a.th||0,cl=(Math.cos(th)*v-Math.cos(at)*av)*ux+(Math.sin(th)*v-Math.sin(at)*av)*uz;dmgHit(cl*1.3,Math.sign(-Math.sin(th)*ux+Math.cos(th)*uz),gnow());if(RC.online)mpxHit(a,cl,ux,uz,gnow());}a.ct=true;kartSep(a,fx3,fy3,px3,py3);}else if(px3<-.4||py3<-.4)a.ct=false;}
  if(real&&pitT===0){const r=Math.min(1.5,used/18),sk=Math.sign(k),lf=.5+.35*sk*Math.min(1,used/18),sh=[lf,1-lf,lf,1-lf],exs=Math.min(1,Math.max(0,ratio-1));
   for(let i=0;i<4;i++){const fr=i<2,s2=sh[i],heat=13*s2*r*r*(fr?1.2:1)+3*s2*brkP*(fr?.2:1)+(fr?0:.6*thr*s2)+1.5*(v/20)+5*exs*s2;
    tT[i]=Math.min(130,tT[i]+(heat-(.012+.0005*v)*(wxK===2?2.2:1)*(tT[i]-16))*dt);
    wr[i]=Math.min(85,wr[i]+dt*(.022+.06*s2*2*r*r+(fr?0:.025*brkP)+.05*exs)*(1+.4*Math.max(0,(tT[i]-90)/30)));}
   tireW=(wr[0]+wr[1]+wr[2]+wr[3])/4;}
  let bi=idx,bd=1e9;for(let j=-12;j<=12;j++){const i=(idx+j+400)%400,ex=sp[i].x-pos.x,ez=sp[i].z-pos.z,dd=ex*ex+ez*ez;if(dd<bd){bd=dd;bi=i;}}
+ if(RC&&RC.online&&mpxMur(idx,bi,mpxVoie())){pos.x=MPX.lx;pos.z=MPX.lz;v=0;bi=idx;hintTxt='🚧 Pénalité : entre dans la voie des stands';hintUntil=gnow()+2500;}   // mur invisible (pour toi seul)
  acc+=((bi-idx+600)%400)-200;idx=bi;
  const now=gnow();
  const gMsg=ctrl===1&&!gyOk&&now-gyT0>1500?'Gyro indisponible ici : choisis Volant ou Boutons':'',bMsg=lapBad?(lapCut?'Tour annulé : virage coupé':'Tour invalide : trop de temps hors piste'):'',hMsg=now<hintUntil?hintTxt:'';
@@ -2277,13 +2421,15 @@ function drive(dt){
  if(real){
   if(inPit&&Math.sqrt(dx*dx+dz*dz)>offD+2)v=Math.min(v,9);
   const bx=pos.x-pitBox.x,bz=pos.z-pitBox.z;
-  if(pitT===0&&((inPit&&bx*bx+bz*bz<22)||(inBay&&(pos.x-bayC.x)*(pos.x-bayC.x)+(pos.z-bayC.z)*(pos.z-bayC.z)<12))&&v<1.2&&(tireW>1||DMG.c>0)){pitT=now;pitD=5000+(DMG.big?7000:DMG.c>0?2000:0);}
+  const mpB=mpxPit(now,(inPit&&bx*bx+bz*bz<22)||(inBay&&(pos.x-bayC.x)*(pos.x-bayC.x)+(pos.z-bayC.z)*(pos.z-bayC.z)<12));
+  if(!mpB&&pitT===0&&((inPit&&bx*bx+bz*bz<22)||(inBay&&(pos.x-bayC.x)*(pos.x-bayC.x)+(pos.z-bayC.z)*(pos.z-bayC.z)<12))&&v<1.2&&(tireW>1||DMG.c>0)){pitT=now;pitD=5000+(DMG.big?7000:DMG.c>0?2000:0);}
   if(pitT>0){v=0;msg((DMG.c>0?'Réparation et pneus… ':'Changement de pneus… ')+Math.max(0,Math.ceil((pitD-(now-pitT))/1000))+' s');if(now-pitT>=pitD){pitT=0;tireW=0;wr=[0,0,0,0];tT=[38,38,38,38];pitDone=now;if(DMG.c>0)dmgReset();}}
   else if(pitDone&&now-pitDone<2500)msg(pitD>5000?'Kart réparé, pneus neufs : c’est reparti !':'Pneus neufs, c’est reparti !');
   else if(tireW>45)msg('Pneus usés : entre aux stands, arrête-toi dans ton box jaune');
   else if(Math.max(tT[0],tT[1],tT[2],tT[3])<52&&v>3)msg('Pneus froids : adhérence réduite');
   else msg(bMsg||hMsg||gMsg);
  }else msg(bMsg||hMsg||gMsg);
+ mpxMsg(now);
  $('tire').textContent=Math.round(100-tireW);
  $('spd2').textContent=Math.round(v*3.6);
  const rp=1700+1900*Math.min(1,v/vRef())+(gs?250:0);$('rpmt').textContent=Math.round(rp)+' tr/min';$('rpmf').style.width=Math.min(100,(rp-1500)/2300*100)+'%';
@@ -2298,7 +2444,7 @@ function drive(dt){
  lsPrev=ls;DMG.wc=wc;lsG=ls;
  if(outL){if(acc>=0){outL=false;lapT=now;lapOff=0;lapBad=false;ghRec=[];}}  // départ des stands : le chrono part au passage de la ligne
  else if(lapT===null&&v>.5&&!(RC&&RC.ses&&RC.ses!=='course')&&!(RC&&(RC.wk==='el'||RC.wk==='q')))lapT=now;
- if(acc>=400){const sesT=lapT!==null?(lapBad?-1:now-lapT):null;acc-=400;if(lapT!==null){lastT=now-lapT;if(real)secEnd(2,now-secT0);if(lapBad){$('last').textContent=fmt(lastT)+' ✗';}else{{const rA=bestT!=null&&bestT>0&&lastT<bestT,rS=lapBestS!=null&&lastT<lapBestS;if(lapBestS==null||lastT<lapBestS)lapBestS=lastT;if(rA||rS){chime(rA);if(!(hintUntil>now)){hintTxt=rA?'🏆 Record du circuit !':'⭐ Meilleur tour !';hintUntil=now+2500;}}}if(!bestT||lastT<bestT){bestT=lastT;try{localStorage.setItem(rk('kb'),bestT);}catch(e){}}if(!RC)ghSave(lastT);profSave(lastT);$('last').textContent=fmt(lastT);$('best').textContent=fmt(bestT);if(!RC)garAdd(2);if(lastT/1000<=tgt(cur)&&!PROG.done[cur]&&isU(cur)){PROG.done[cur]=1;const nu=unlockNext();hintTxt=nu?'🔓 Objectif atteint : '+nomsP(PROG.u.slice(-nu))+(nu>1?' débloqués !':' débloqué !'):'🏁 Objectif atteint !';hintUntil=now+6000;}}}rpLap(lastT,!lapBad,secCur.slice());ghRec=[];lapBad=false;lapOff=0;lapT=now;nLap++;$('nlap').textContent=nLap;if(RC&&!RC.done&&nLap-1>=RC.laps){RC.done=true;RC.pf=now-RC.t0;RC.tEnd=now+3000;if(!RC.ses||RC.ses==='course'){RC.fT=now;hintTxt='🏁 Course terminée ! Tu finis P'+(standings().findIndex(r=>r.me)+1);hintUntil=now+4500;}if(RC.online)mpSend({t:'fin',ms:RC.pf});}if(RC&&RC.ses&&RC.ses!=='course')sesLap(now,sesT);if(RC&&RC.wk)wkLap(now,sesT);}
+ if(acc>=400){const sesT=lapT!==null?(lapBad?-1:now-lapT):null;acc-=400;if(lapT!==null){lastT=now-lapT;if(real)secEnd(2,now-secT0);if(lapBad){$('last').textContent=fmt(lastT)+' ✗';}else{{const rA=bestT!=null&&bestT>0&&lastT<bestT,rS=lapBestS!=null&&lastT<lapBestS;if(lapBestS==null||lastT<lapBestS)lapBestS=lastT;if(rA||rS){chime(rA);if(!(hintUntil>now)){hintTxt=rA?'🏆 Record du circuit !':'⭐ Meilleur tour !';hintUntil=now+2500;}}}if(!bestT||lastT<bestT){bestT=lastT;try{localStorage.setItem(rk('kb'),bestT);}catch(e){}}if(!RC)ghSave(lastT);profSave(lastT);$('last').textContent=fmt(lastT);$('best').textContent=fmt(bestT);if(!RC)garAdd(2);if(lastT/1000<=tgt(cur)&&!PROG.done[cur]&&isU(cur)){PROG.done[cur]=1;const nu=unlockNext();hintTxt=nu?'🔓 Objectif atteint : '+nomsP(PROG.u.slice(-nu))+(nu>1?' débloqués !':' débloqué !'):'🏁 Objectif atteint !';hintUntil=now+6000;}}}rpLap(lastT,!lapBad,secCur.slice());ghRec=[];lapBad=false;lapOff=0;lapT=now;nLap++;$('nlap').textContent=nLap;if(RC&&!RC.done&&nLap-1>=RC.laps){RC.done=true;RC.pf=now-RC.t0;RC.tEnd=now+3000;if(!RC.ses||RC.ses==='course'){RC.fT=now;hintTxt='🏁 Course terminée ! Tu finis P'+(standings().findIndex(r=>r.me)+1);hintUntil=now+4500;}if(RC.online){if(MPX.pen&&mpxRace()){MPX.pen=null;MPX.p5+=5000;mpxSay('p5',{});}mpSend({t:'fin',ms:RC.pf+MPX.p5});}}if(RC&&RC.ses&&RC.ses!=='course')sesLap(now,sesT);if(RC&&RC.wk)wkLap(now,sesT);}
  $('lap').textContent=lapT?fmt(now-lapT):'0:00.000';rpRec(now);
  // fantôme : un point toutes les 50 ms exactement depuis le départ du tour (interpolé entre deux images), quelle que soit la cadence du téléphone ;
  // avant, à 30 images/s un point était pris toutes les 66 ms et rejoué toutes les 50 ms : le fantôme allait 1,33 fois trop vite.
@@ -2309,7 +2455,8 @@ function drive(dt){
  else if(ghostM)ghostM.visible=false;
  $('spd').textContent=rv>0?'R '+Math.round(rv*3.6):Math.round(v*3.6);$('ang').textContent=Math.abs(Math.round(del*1800/Math.PI)/10);
  mechUpd(now,dt);
- if(RC&&RC.online&&now-npLast>=50){npLast=now;{const ms={t:'s',x:+pos.x.toFixed(2),z:+pos.z.toFixed(2),th:+th.toFixed(3),v:+v.toFixed(2),l:nLap,a:+acc.toFixed(1)};if(++sbN%20===0&&secBest.some(x=>x!=null))ms.sb=secBest.map(x=>x==null?0:Math.round(x));mpSend(ms);}}
+ if(RC&&RC.online&&now-npLast>=50){npLast=now;{const ms={t:'s',x:+pos.x.toFixed(2),z:+pos.z.toFixed(2),th:+th.toFixed(3),v:+v.toFixed(2),l:nLap,a:+acc.toFixed(1)};if(MPX.gh)ms.g=1;if(++sbN%20===0&&secBest.some(x=>x!=null))ms.sb=secBest.map(x=>x==null?0:Math.round(x));mpSend(ms);}}
+ MPX.lx=pos.x;MPX.lz=pos.z;
  const hK=elv(pos.x,pos.z);kart.position.set(pos.x,.2+hK+shk*Math.random()*.02,pos.z);kart.rotation.y=-th;kart.rotation.z=ELV?Math.atan(elvPente(pos.x,pos.z,th)):0;waV+=(wa-waV)*Math.min(1,dt*14);delV+=(del-delV)*Math.min(1,dt*14);
  fw.forEach(w=>{w.rotation.y=-delV;});tyreLook();swr.rotation.x=waV*Math.PI/180;updArms(waV*Math.PI/180);
  {const a=-.3*thr,b=-.3*brkP;pedG.rotation.z=a;pedB.rotation.z=b;shoeP(shG,a);shoeP(shB,b);}
