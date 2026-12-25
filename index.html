@@ -1325,7 +1325,7 @@ migrer();
 // fantômes enregistrés avant la correction de cadence (kgv absent) : trop rapides sur téléphone, effacés une fois (le record kb est gardé)
 try{const ls=localStorage;if(ls.getItem('kgv')!=='2'){for(let i=0;i<=61;i++){ls.removeItem('kg'+i);ls.removeItem('kgt'+i);}ls.setItem('kgv','2');}}catch(e){}
 try{const q=JSON.parse(localStorage.getItem('kprog')||'null');if(q&&Array.isArray(q.u))PROG=q;}catch(e){}
-try{const q=JSON.parse(localStorage.getItem('kcar')||'null');if(q&&q.a)CAR=q;}catch(e){}
+try{const q=JSON.parse(localStorage.getItem('kcar')||'null');if(q&&q.a){CAR=q;if(CAR.v!==2){if(CAR.gp>=2){CAR.gp=2;CAR.ph=null;CAR.grid=null;}CAR.v=2;}}/* ancien calendrier (4 GP sur 2 circuits) : points gardés, on reprend au 3e circuit */}catch(e){}
 const saveP=()=>{try{localStorage.setItem('kprog',JSON.stringify(PROG));}catch(e){}},saveC=()=>{try{localStorage.setItem('kcar',JSON.stringify(CAR));}catch(e){}};
 const isU=i=>PROG.u.indexOf(i)>=0;
 // Déblocage deux par deux, par paires fixes dans l'ordre de la liste : 1-2 ouverts d'office, puis 3-4, 5-6, 7-8, 9-10 ; le 11e est seul (nombre impair de circuits).
@@ -1350,10 +1350,11 @@ async function achatsEnAttente(){const sv=await dgs();if(!sv)return;try{const dt
  try{for(const p of await sv.listPurchases())if(p.itemId===SKU_PAIRE){achatOk(p.purchaseToken);try{await sv.consume(p.purchaseToken);}catch(e){}}}catch(e){}}
 achatsEnAttente();
 function unlockNext(){const p=pairSuiv();for(const i of p)PROG.u.push(i);saveP();renderChips();return p.length;}
-const GPS=[{c:0,l:3,w:0,n:'GP de Villeperdue'},{c:1,l:3,w:1,n:'GP de Belmont'},{c:0,l:4,w:2,n:'GP de Villeperdue sous la pluie'},{c:1,l:5,w:0,n:'Grande finale'}];
+// un Grand Prix par circuit ; c : circuit, l : tours, w : météo. Même verrouillé en mode libre, un circuit se court en carrière.
+const GPS=[{c:0,l:3,w:0,n:'GP de Villeperdue'},{c:1,l:3,w:1,n:'GP de Belmont'},{c:2,l:3,w:0,n:'GP de Plessé'},{c:3,l:3,w:2,n:'GP de Teyjat sous la pluie'},{c:4,l:4,w:0,n:'GP de Brignoles'},{c:5,l:4,w:1,n:'GP du Castellet'},{c:6,l:3,w:0,n:'GP de Moissy-Cramayel'},{c:7,l:4,w:0,n:'GP de Rivesaltes'},{c:8,l:4,w:2,n:'GP de Pusey sous la pluie'},{c:9,l:4,w:1,n:'GP de La Douze'},{c:10,l:4,w:0,n:'GP de Saint-Genis'},{c:11,l:5,w:0,n:'Grande finale à Salou'}];
 const AIN=[['Léo',0x2e9b4f,0x1b3a8f],['Maya',0x2f6fb5,0x8f1b1b],['Hugo',0xe0c11e,0x2a2a2a],['Inès',0xb04bd0,0x1b8f6a],['Noah',0xd6372b,0xeeeeee],['Lina',0x1ec0c0,0x2a2a2a],['Théo',0xf29a1d,0x203060]];
 const PTS=[25,20,16,13,11,10,9,8];
-function newCar(){const o=CAR&&CAR.opt;CAR={gp:0,me:0,a:[0,0,0,0,0,0,0],ph:null,grid:null,opt:o||{wk:0,dur:0}};saveC();}
+function newCar(){const o=CAR&&CAR.opt;CAR={gp:0,me:0,a:[0,0,0,0,0,0,0],ph:null,grid:null,opt:o||{wk:0,dur:0},v:2};saveC();}
 const nvecI=i=>{const a=sp[(i+1)%400],b=sp[(i+399)%400],tx=a.x-b.x,tz=a.z-b.z,tl=Math.hypot(tx,tz)||1;return [-tz/tl,tx/tl];};
 const thI=i=>{const a=sp[(i+1)%400],b=sp[(i+399)%400];return Math.atan2(a.z-b.z,a.x-b.x);};
 let rLine=new Array(400).fill(0),rIn=new Array(400).fill(9);
@@ -1391,7 +1392,7 @@ function computeProf(){const N=400,ds=curve.getLength()/N;
  rLine=new Array(N).fill(0);for(let i=0;i<N;i++){let s=0,w=0;for(let j=-12;j<=12;j++){const q=Math.exp(-(j*j)/50);s+=raw[(i+j+N)%N]*q;w+=q;}rLine[i]=Math.max(-(hw-1.4),Math.min(hw-1.4,s/w*1.6));}}
 function profT(){const ds=curve.getLength()/400;let t=0;for(const x of prof)t+=ds/x;return t;}
 // la vue cockpit cache la tête, le buste et le nez de TON kart : on les rend visibles le temps de copier le modèle
-function kartCopie(){dmgLook(true);const vh=kh.visible,vt=torso.visible,vn=nz1.map(m=>m.visible);kh.visible=torso.visible=true;nz1.forEach(m=>{m.visible=true;});const k=kart.clone(true);k.traverse(m=>{if(m.isMesh&&m.material&&m.material.userData.tyre)m.material=tyreN;if(m.userData.ecran)m.visible=false;});kh.visible=vh;torso.visible=vt;nz1.forEach((m,i)=>{m.visible=vn[i];});k.visible=true;k.__kc=true;dmgLook();return k;}
+function kartCopie(){dmgLook(true);const vh=kh.visible,vt=torso.visible,vn=nz1.map(m=>m.visible);kh.visible=torso.visible=true;nz1.forEach(m=>{m.visible=true;});const k=kart.clone(true);k.traverse(m=>{if(m.isMesh&&m.material&&m.material.userData.tyre)m.material=tyreN;if(m.userData.ecran)m.visible=false;});kh.visible=vh;torso.visible=vt;nz1.forEach((m,i)=>{m.visible=vn[i];});k.visible=true;k.__kc=true;k.rotation.set(0,0,0);/* sinon la copie faite quand ton kart pointe à plus de 90° garde x = z = π : elle tourne en miroir */dmgLook();return k;}
 let aiN=1;function aiNum(){do{aiN=aiN%98+1;}while(aiN===GAR.num);return aiN;}
 function mkAI(c1,c2){const k=kartCopie();{const nn=aiNum();k.traverse(m=>{if(m.userData.num)m.material=numMat(nn);});}k.traverse(m=>{if(m.isMesh&&m.material&&m.material.color){const r=m.material.userData.role;if(r){m.material=m.material.clone();m.material.color.setHex(r==='k'?c1:r==='s'?c2:WH);}m.castShadow=false;}});k.scale.setScalar(1);S.add(k);return k;}
 const pnM={};function pnMat(k){if(!pnM[k]){const c=document.createElement('canvas');c.width=256;c.height=32;tyreTex(c,0,k);const m=MP(0xffffff,0x3a3a3a,35);m.map=new THREE.CanvasTexture(c);m.userData.tyre=1;pnM[k]=m;}return pnM[k];}
@@ -1440,6 +1441,11 @@ const KCL=1.85,KCW=1.25;
 function kartSep(a,fx,fy,px,py){const c=Math.cos(th),sn=Math.sin(th);
  if(py<px||Math.abs(fy)>.8){const sy=Math.sign(fy)||1,k=a.net?1:.5;pos.x+=sn*sy*py*k;pos.z-=c*sy*py*k;if(!a.net&&a.lc!==undefined){const nn=nvecI(((Math.floor(a.p)%400)+400)%400),hw=((curD&&curD.hw)||4)-.6;a.lc=Math.max(-hw,Math.min(hw,a.lc+(-sn*nn[0]+c*nn[1])*sy*py*.5));}}   // le bot part de l'autre côté (direction du côté ramenée à l'axe de la piste)
  else{const sx=Math.sign(fx)||1;pos.x-=c*sx*px;pos.z-=sn*sx*px;if(sx>0){const av=a.net?a.net.v||0:a.v||0;if(v>av)v=Math.max(0,av);}}}
+// ta progression exacte : pProg() est arrondie au point de piste le plus proche (jusqu'à 1,5 m d'erreur)
+function pFin(){const a=sp[(idx+399)%400],b=sp[(idx+1)%400],tx=b.x-a.x,tz=b.z-a.z,l=Math.hypot(tx,tz)||1;return pProg()+Math.max(-.6,Math.min(.6,((pos.x-sp[idx].x)*tx+(pos.z-sp[idx].z)*tz)/l/RC.ds));}
+// vrai si ton kart est réellement devant ce bot (vu depuis le bot), pas seulement d'après la progression
+const devantBot=a=>{const h=a.th===undefined?th:a.th;return (pos.x-a.m.position.x)*Math.cos(h)+(pos.z-a.m.position.z)*Math.sin(h)>.35;};
+const absent=a=>!a.r&&!!(a.done||!a.m.visible);   // bot caché : tour fini après le damier, pas encore parti des stands, abandon rangé
 function updAI(dt,now){const go=now>=RC.t0,L=RC.laps*400,wf=wxK===2?.88:1;
  for(const a of aiList){
   if(a.r&&!a.gone&&a.fin===null&&now>RC.t0+4000&&now-(a.net?a.net.t:RC.t0)>45000){mpGone(a);continue;}   // 45 s sans nouvelles (le serveur prévient bien avant s'il est vraiment parti)
@@ -1464,16 +1470,17 @@ function updAI(dt,now){const go=now>=RC.t0,L=RC.laps*400,wf=wxK===2?.88:1;
      if(a.incAt!=null&&a.p>=a.incAt&&njOn())a.incAt=a.p+60;   // pas de nouvel incident pendant une neutralisation
      if(a.incAt!=null&&a.p>=a.incAt&&flagOn()&&!FL.red&&!a.inc)aiInc(a,now,i0);}
     // kart IA juste devant sur la même ligne : on se décale pour dépasser, et on ne passe pas au travers en attendant
-    for(const b of aiList){if(b===a||b.r||b.gone||b.pit||b.lc===undefined||a.lc===undefined)continue;const dp=(b.p-a.p)*RC.ds,dl=b.lc-a.lc;
+    for(const b of aiList){if(b===a||b.r||b.gone||b.pit||absent(b)||b.lc===undefined||a.lc===undefined)continue;const dp=(b.p-a.p)*RC.ds,dl=b.lc-a.lc;
      if(dp>0&&dp<(a.skill>b.skill?6:3.4)&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!njNo(i0,now,b.v)){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(b.lc-a.ovS*1.7)>hwA&&Math.abs(b.lc+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;a.ovT=2.5;}else if(a.ovT>0&&a.ovS&&!njNo(i0,now,b.v))a.ovT=2.5;/* dépassement déjà commencé : il continue (pas sous drapeau jaune) */a.ovF=a.skill>b.skill&&!njNo(i0,now,b.v);
       if(dp<2.2){a.v=Math.min(a.v,b.v);a.p=Math.max(p0,Math.min(a.p,b.p-2.2/RC.ds));}}
      // virages : à la corde, 2,2 m sur l'axe de la piste peuvent faire moins d'un kart de long → distance réelle
      if(dp>0&&dp<4&&Math.abs(dl)<KCW){const dr=Math.hypot(b.m.position.x-a.m.position.x,b.m.position.z-a.m.position.z);if(dr<KCL+.2){a.v=Math.min(a.v,b.v);a.p=Math.max(p0,a.p-(KCL+.2-dr)/RC.ds);}}
      // côte à côte trop près : on s'écarte (chacun de la moitié)
      if(Math.abs(dp)<KCL&&Math.abs(dl)<KCW+.1){const e=(KCW+.1-Math.abs(dl))*.5,hwA=((curD&&curD.hw)||4)-.6;a.lc=Math.max(-hwA,Math.min(hwA,a.lc-(Math.sign(dl)||1)*e));}}
-    if(driving&&!RC.spec&&!SPEC&&!(a.force>0)&&!a.inc){const dp=dmod(pProg()-a.p)*RC.ds,dl=lsG-a.lc;if(a.byT>0)a.byT-=dt;
+    if(driving&&!RC.spec&&!SPEC&&!(a.force>0)&&!a.inc){const dp=dmod(pFin()-a.p)*RC.ds,dl=lsG-a.lc,dvt=devantBot(a);if(a.byT>0)a.byT-=dt;
      if(v<2.5&&dp>-3&&dp<16&&!njNo(i0,now,v)){const hB=((curD&&curD.hw)||4)-.7;if(!(a.byT>0)&&dp>0&&Math.abs(lsG)<hB+1){const c=dl>0?-1:1;a.byS=Math.abs(lsG+c*2)<=hB?c:-c;a.byT=.5;}else if(a.byT>0)a.byT=.5;a.byL=Math.max(-hB,Math.min(hB,lsG+(a.byS||1)*2));}   /* arrêté ou presque : il vise une voie libre à côté */
-     if(dp>0&&dp<3.4&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!njNo(i0,now,v)){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(lsG-a.ovS*1.7)>hwA&&Math.abs(lsG+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;a.ovT=2.5;}
+     if(dvt&&dp>2.2&&dp<30&&Math.abs(dl)<1.45&&a.v>v){const vm=Math.sqrt(v*v+13*Math.max(0,dp-2.6));if(a.v>vm)a.v=Math.max(vm,a.v-11*dt);}   /* il freine pour ne pas te rentrer dedans */
+     if(dvt&&dp>0&&dp<3.4+Math.min(12,Math.max(0,a.v-v)*1.1)&&Math.abs(dl)<1.35){if(!(a.ovT>0)&&!njNo(i0,now,v)){a.ovS=dl>0?-1:1;const hwA=((curD&&curD.hw)||4)-1.1;if(Math.abs(lsG-a.ovS*1.7)>hwA&&Math.abs(lsG+a.ovS*1.7)<=hwA)a.ovS=-a.ovS;a.ovT=2.5;}
       if(dp<2.2){a.v=Math.min(a.v,v);a.p=Math.max(p0,a.p-(2.2-dp)/RC.ds);}}}}
   // trajectoire : case de grille au départ, puis la corde (intérieur des virages, préparée en avance) avec un petit écart propre à chaque pilote
   const pf=Math.floor(a.p),fr=a.p-pf,i0=((pf%400)+400)%400,i1=(i0+1)%400,nn=nvecI(i0),n1=nvecI(i1);
@@ -1526,7 +1533,7 @@ function freeUI(d,lk){
  if(gm.type===1&&!hasGhost())h+=`<p class="lk">Pas encore de fantôme : fais d’abord un tour valide en chrono.</p>`;
  return h+`<button class="go" type="button" onclick="playFree()">${gm.type===2?(d.pts&&!d.nopit&&(gm.ess||gm.qual)?'Lancer le week-end':'Lancer la course'):'Conduire'}</button>`;}
 function careerUI(){if(!CAR)newCar();const o=wkOpt();
- let h=`<p class="lk">Championnat régional, jouable hors connexion, contre 7 pilotes IA (ils ont les mêmes améliorations de kart que toi). Chaque Grand Prix est un week-end : essais libres, qualifications (elles font la grille), puis la course, avec les drapeaux (bleu, jaune, vert, rouge).</p><table class="gp">`;
+ let h=`<p class="lk">Championnat de ${GPS.length} Grands Prix, un par circuit, jouable hors connexion, contre 7 pilotes IA (ils ont les mêmes améliorations de kart que toi). Chaque Grand Prix est un week-end : essais libres, qualifications (elles font la grille), puis la course, avec les drapeaux (bleu, jaune, vert, rouge).</p><table class="gp">`;
  GPS.forEach((g,k)=>{h+=`<tr><td>${k<CAR.gp?'✓':k===CAR.gp?'▶':'·'}</td><td>${g.n}</td><td>${k<CAR.gp?'':wkL(k)+(wkL(k)>1?' tours, ':' tour, ')}${WXN[g.w]}</td></tr>`;});h+=`</table>`;
  const rows=[['Toi',CAR.me]].concat(AIN.map((a,k)=>[a[0],CAR.a[k]])).sort((x,y)=>y[1]-x[1]);
  h+=`<p class="lk">Classement : `+rows.map((r,k)=>`${k+1}. ${r[0]} ${r[1]}`).join(' · ')+`</p>`;
@@ -2610,7 +2617,8 @@ function wkOpt(){if(!CAR.opt)CAR.opt={wk:0,dur:0};return CAR.opt;}
 const wkD=k=>{const o=wkOpt();return o[k]||WKD[o.dur||0][k==='el'?0:1];},wkL=k=>wkOpt().laps||GPS[k===undefined?CAR.gp:k].l;
 function wkFirst(){const o=wkOpt();return o.wk===0?'el':o.wk===1?'q':'course';}
 function wkPhase(){return CAR.ph||wkFirst();}
-function wkStart(ph){const g=GPS[CAR.gp];if(!g)return;if(cur!==g.c)select(g.c);CAR.ph=ph;saveC();const sk=.88+.025*CAR.gp;
+function wkStart(ph){const g=GPS[CAR.gp];if(!g)return;if(cur!==g.c)select(g.c);CAR.ph=ph;saveC();const sk=.88+.075*CAR.gp/(GPS.length-1);   /* de plus en plus fort, même écart qu'avant entre le premier et le dernier GP */
+ 
  if(ph==='course'){const rows=[['Toi',CAR.me,-1]].concat(AIN.map((a,k)=>[a[0],CAR.a[k],k])).sort((x,y)=>y[1]-x[1]),rank=rows.findIndex(r=>r[2]===-1),gr=CAR.grid;
   RC={career:true,wk:'course',laps:wkL(),skill:sk,nai:7,wx:g.w,gridP:gr?gr.me:Math.min(rank,7),gord:gr?gr.ord.slice():null,tps:gr&&gr.t||null};courseGo(RC,wkOpt().ch);return;}
  const d=wkD(ph);RC={career:true,wk:ph,laps:1e6,skill:sk,nai:7,wx:g.w,gridP:0,dur:d*60000};startDrive(1);}
@@ -2704,7 +2712,7 @@ function drive(dt){
  if(real&&off&&pitT===0){lapOff+=Math.max(v,5)*dt;if(lapOff>45)lapBad=true;}
  if(real&&pitT===0)secTick(gnow(),((pos.x-sp[idx].x)*-(sp[(idx+1)%400].z-sp[(idx+399)%400].z)+(pos.z-sp[idx].z)*(sp[(idx+1)%400].x-sp[(idx+399)%400].x))/(Math.hypot(sp[(idx+1)%400].x-sp[(idx+399)%400].x,sp[(idx+1)%400].z-sp[(idx+399)%400].z)||1),v,dt,inPit,idx);
  if(RC&&RC.online)mpxTick(gnow(),off);
- if(RC&&!raceHold&&!(foOn()&&RC.pl))for(const a of aiList){if(a.gone||a.fh||(a.hide&&!a.net)||(foOn()&&(a.pl||(SES&&SES.pl[a.id]))))continue;if(RC.online&&(MPX.gh||a.gh||a.sil))continue;const dx3=a.m.position.x-pos.x,dz3=a.m.position.z-pos.z,d3=Math.hypot(dx3,dz3),fx3=dx3*Math.cos(th)+dz3*Math.sin(th),fy3=-dx3*Math.sin(th)+dz3*Math.cos(th),px3=KCL-Math.abs(fx3),py3=KCW-Math.abs(fy3);if(px3>0&&py3>0){if(!a.ct){const ux=dx3/(d3||1),uz=dz3/(d3||1),av=a.net?a.net.v||0:a.v||0,at=a.th||0,cl=(Math.cos(th)*v-Math.cos(at)*av)*ux+(Math.sin(th)*v-Math.sin(at)*av)*uz;if(foOn()){if(cl>FOR.choc&&fx3>.6&&gnow()>RC.t0+FOR.dep){foOut('💥 Tu as touché '+a.n+' : retour sur ta case, pneus froids');break;}}else{dmgHit(cl*1.3,Math.sign(-Math.sin(th)*ux+Math.cos(th)*uz),gnow());if(RC.online)mpxHit(a,cl,ux,uz,gnow());}}a.ct=true;kartSep(a,fx3,fy3,px3,py3);}else if(px3<-.4||py3<-.4)a.ct=false;}
+ if(RC&&!raceHold&&!(foOn()&&RC.pl))for(const a of aiList){if(a.gone||a.fh||absent(a)||(a.hide&&!a.net)||(foOn()&&(a.pl||(SES&&SES.pl[a.id]))))continue;if(RC.online&&(MPX.gh||a.gh||a.sil))continue;const dx3=a.m.position.x-pos.x,dz3=a.m.position.z-pos.z,d3=Math.hypot(dx3,dz3),fx3=dx3*Math.cos(th)+dz3*Math.sin(th),fy3=-dx3*Math.sin(th)+dz3*Math.cos(th),px3=KCL-Math.abs(fx3),py3=KCW-Math.abs(fy3);if(px3>0&&py3>0){if(!a.ct){const ux=dx3/(d3||1),uz=dz3/(d3||1),av=a.net?a.net.v||0:a.v||0,at=a.th||0,cl=(Math.cos(th)*v-Math.cos(at)*av)*ux+(Math.sin(th)*v-Math.sin(at)*av)*uz;if(foOn()){if(cl>FOR.choc&&fx3>.6&&gnow()>RC.t0+FOR.dep){foOut('💥 Tu as touché '+a.n+' : retour sur ta case, pneus froids');break;}}else{dmgHit(!a.net&&fx3<-.3?Math.min(3,cl*1.3):cl*1.3,Math.sign(-Math.sin(th)*ux+Math.cos(th)*uz),gnow());if(RC.online)mpxHit(a,cl,ux,uz,gnow());}}a.ct=true;kartSep(a,fx3,fy3,px3,py3);}else if(px3<-.4||py3<-.4)a.ct=false;}
  if(real&&pitT===0&&!(foOn()&&RC.pl)){const pch=PN[gom].ch,pus=pnU(gom),r=Math.min(1.5,used/18),sk=Math.sign(k),lf=.5+.35*sk*Math.min(1,used/18),sh=[lf,1-lf,lf,1-lf],exs=Math.min(1,Math.max(0,ratio-1));
   for(let i=0;i<4;i++){const fr=i<2,s2=sh[i],heat=13*s2*r*r*(fr?1.2:1)+3*s2*brkP*(fr?.2:1)+(fr?0:.6*thr*s2)+1.5*(v/20)+5*exs*s2;
    tT[i]=Math.min(130,tT[i]+(heat-(.012+.0005*v)*(wxK===2?2.2:1)*(tT[i]-16))*pch*dt);
